@@ -18,11 +18,12 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-3">
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
-              <span className="flex items-center gap-1" aria-hidden>
-                <span className="h-2 w-2 rounded-full bg-neutral-950" />
-                <span className="h-2 w-2 rounded-full bg-neutral-400" />
-                <span className="h-2 w-2 rounded-full bg-neutral-200" />
-              </span>
+              <img
+                src="/xeh-symbol-with-bg.svg"
+                alt=""
+                aria-hidden
+                className="r-small h-5 w-5"
+              />
               <span className="font-primary text-sm text-neutral-950">
                 {org.name}
               </span>

@@ -95,11 +95,12 @@ export function SiteHeader() {
           aria-label={`${org.name} home`}
           className={`${island} shrink-0 gap-2.5 px-4`}
         >
-          <span className="flex items-center gap-1" aria-hidden>
-            <span className="h-2 w-2 rounded-full bg-neutral-950" />
-            <span className="h-2 w-2 rounded-full bg-neutral-400" />
-            <span className="h-2 w-2 rounded-full bg-neutral-200" />
-          </span>
+          <img
+            src="/xeh-symbol-with-bg.svg"
+            alt=""
+            aria-hidden
+            className="r-small h-5 w-5"
+          />
           <span className="font-primary text-sm tracking-wide text-neutral-950">
             {org.name}
           </span>

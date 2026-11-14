@@ -76,6 +76,7 @@ src/
   app/
     layout.tsx        Root layout, Xanh Mono and Inter fonts, metadata
     page.tsx          Section composition
+    icon.svg          Favicon, the with-bg symbol tile
     globals.css       Tailwind, theme tokens, radius scale, animations
   components/
     intro.tsx         Black curtain that lifts into the site, once per session
@@ -93,6 +94,9 @@ src/
     site-footer.tsx   Footer with org variable
   config/
     site.ts           Org name variable and all site content
+public/
+  xeh-symbol-with-bg.svg  XEH symbol on a black tile, for light surfaces
+  xeh-symbol-no-bg.svg    XEH symbol without a background, for dark surfaces
 ```
 
 ## Design rules
@@ -106,6 +110,10 @@ src/
   and image frames, 6px for small elements, and a pill for the navbar, set
   through radius tokens in `globals.css`, with `corner-shape: squircle` as a
   progressive enhancement over the border-radius fallback.
+- The XEH symbol ships in two variants in `public/`: a black tile for light
+  surfaces and a background-free white glyph for dark surfaces. The navbar,
+  footer, and favicon use the tile, and the intro curtain uses the
+  background-free variant.
 - Motion respects `prefers-reduced-motion`: the intro curtain is skipped, the
   showreel stays at full size, and reveal animations are disabled.
 

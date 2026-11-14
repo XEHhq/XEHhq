@@ -46,11 +46,12 @@ export function Intro() {
       }`}
     >
       <div className="flex flex-col items-center gap-5">
-        <span className="flex items-center gap-1.5" aria-hidden>
-          <span className="h-2 w-2 rounded-full bg-white" />
-          <span className="h-2 w-2 rounded-full bg-white/60" />
-          <span className="h-2 w-2 rounded-full bg-white/25" />
-        </span>
+          <img
+            src="/xeh-symbol-no-bg.svg"
+            alt=""
+            aria-hidden
+            className="h-8 w-8"
+          />
         <span className="text-sm font-medium uppercase tracking-[0.35em] text-white">
           {org.name}
         </span>

@@ -24,6 +24,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - opencode.ai-style home page frame: left-aligned hero, four link cards,
   showreel, what-is section with lead examples, get-started command block,
   stats row, and final start-here row. XEH's own copy fills every slot.
+- XEH symbol in two variants (`public/xeh-symbol-with-bg.svg` and
+  `public/xeh-symbol-no-bg.svg`), used in the navbar brand island, the
+  intro curtain, and the footer, with the tile variant also served as the
+  favicon through `src/app/icon.svg`.
 
 ### Changed
 
@@ -39,6 +43,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Corner radii moved to a 10px scale for cards, buttons, inputs, code
   blocks, stats, and image frames, 6px for small elements, and a pill for
   the navbar, with squircle corner shape as progressive enhancement.
+
+### Fixed
+
+- Navbar selected state: next/link client navigations to hash URLs such as
+  `/#about` do not fire hashchange, so the selected pill lost its dark
+  background on click. The hash now syncs from any in-page anchor click and
+  from hashchange and popstate, and aria-current uses the location token.
 
 ## 0.1.0 - 2026-11-14
 

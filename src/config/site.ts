@@ -6,8 +6,10 @@
 export const org = {
   /**
    * The organization name. This is the variable to change.
-   * The wordmark is set as the letters XEH in Xanh Mono. The symbol
-   * arrives later; until then the word mark is the whole identity.
+   * The wordmark is set as the letters XEH in Xanh Mono, shown beside the
+   * XEH symbol from public/xeh-symbol-with-bg.svg. The background-free
+   * variant, public/xeh-symbol-no-bg.svg, is used on dark surfaces such as
+   * the intro curtain.
    */
   name: "XEH",
   /**
