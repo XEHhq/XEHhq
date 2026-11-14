@@ -11,10 +11,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Showreel section after the link cards: /SEE_IT_WORKING heading, a
   description of the in-development DEVdots showreel, a 16:9 frame that
   scales with scroll position via requestAnimationFrame, and a plain video
-  element that plays only while on screen. The DEVdots showreel video is
-  committed at `public/dots/devdots.mp4` and served from the deployment at
-  `/dots/devdots.mp4`; `NEXT_PUBLIC_DOTS_VIDEO_URL` and
-  `NEXT_PUBLIC_DOTS_VIDEO_POSTER` can override it.
+  element that plays only while on screen. The showreel is a 10-second cut
+  (seconds 5 to 15) of the DEVdots recording, committed in three renditions
+  under `public/dots/` (480p, 720p, and the original 1366x768), served from
+  the deployment with a poster frame and client-side selection by viewport
+  width. `NEXT_PUBLIC_DOTS_VIDEO_URL` and
+  `NEXT_PUBLIC_DOTS_VIDEO_POSTER` override the selection and poster.
+- Responsive showreel loading: the player downloads the rendition matching
+  the viewport (640px and under gets 480p, 1024px and under gets 720p,
+  larger screens get the 1366x768 file), with data-saver and 2g connections
+  pinned to the smallest file, and the audio track removed since the player
+  is muted. All renditions are faststart, roughly 342 KB to 984 KB each.
 - Separated island navbar in the town.com style: three floating squircle
   islands (brand, links, tools) with 10px corners, unnumbered links, no
   repository call to action, and route-based active state. The brand island
@@ -41,6 +48,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   ships with the repository at `public/dots/devdots.mp4`.
 
 ### Changed
+
+- The showreel video is now a 10-second cut of the original recording,
+  without its audio track, and the full-length 10.6 MB file is no longer
+  committed; only the trimmed renditions ship.
 
 - Organization rebranded to XEH. `org.name` now reads XEH, `org.tag` holds the
   hq tag shown beside the wordmark in the navbar, the public GitLab link

@@ -53,22 +53,33 @@ matching link hides itself.
 
 ## DEVdots showreel video
 
-The DEVdots showreel is committed to the repository at
-`public/dots/devdots.mp4` and served at `/dots/devdots.mp4`. The showreel
-section renders it in a 16:9 frame, muted, looping, and autoplaying, and
-pauses it whenever it scrolls out of view.
+The showreel plays a 10-second cut of the DEVdots recording, from the 5th to
+the 15th second, with the audio track removed since the player is muted. The
+video is committed in three renditions under `public/dots/`:
+
+- `devdots-480.mp4`, 854x480, for small screens
+- `devdots-720.mp4`, 1280x720, for medium screens
+- `devdots.mp4`, 1366x768, for large screens
+
+The server renders the poster frame at `public/dots/devdots-poster.jpg` so a
+still frame is painted before the video loads. On the client,
+`src/components/showreel.tsx` picks the rendition from the viewport width:
+640px and under gets 480p, 1024px and under gets 720p, and larger screens get
+the 768p file. Connections flagged as data-saver or 2g get the 480p file
+regardless of screen size.
 
 Two environment variables override the defaults, both documented in
 `.env.example`:
 
 ```bash
-NEXT_PUBLIC_DOTS_VIDEO_URL=/dots/devdots.mp4
-NEXT_PUBLIC_DOTS_VIDEO_POSTER=/dots/devdots.webp
+NEXT_PUBLIC_DOTS_VIDEO_URL=/dots/custom.mp4
+NEXT_PUBLIC_DOTS_VIDEO_POSTER=/dots/custom-poster.jpg
 ```
 
-`NEXT_PUBLIC_DOTS_VIDEO_URL` replaces the video source and
-`NEXT_PUBLIC_DOTS_VIDEO_POSTER` sets a poster frame. Both are optional; the
-video works without either. Motion still respects
+`NEXT_PUBLIC_DOTS_VIDEO_URL` replaces the whole selection with a single URL
+and `NEXT_PUBLIC_DOTS_VIDEO_POSTER` replaces the poster. Both are optional;
+the renditions and poster above are the defaults. The player stays muted and
+looping, plays only while on screen, and still respects
 `prefers-reduced-motion`.
 
 ## Search metadata
@@ -97,7 +108,7 @@ src/
     site-header.tsx   Separated island navbar, mobile sheet under 1024px
     hero.tsx          Left-aligned hero with a big headline
     link-cards.tsx    Four link cards under the hero
-    showreel.tsx      Scroll-linked 16:9 video frame
+    showreel.tsx      Scroll-linked 16:9 video frame with responsive rendition selection
     what-is.tsx       What-is section with lead examples
     get-started.tsx   Get-started command block
     stats.tsx         Stats row
@@ -110,7 +121,11 @@ src/
   config/
     site.ts           Org name variable and all site content
 public/
-  dots/devdots.mp4    DEVdots showreel video, served at /dots/devdots.mp4
+  dots/
+    devdots.mp4         Trimmed showreel, 1366x768 rendition, served at /dots/devdots.mp4
+    devdots-720.mp4     Trimmed showreel, 1280x720 rendition
+    devdots-480.mp4     Trimmed showreel, 854x480 rendition
+    devdots-poster.jpg  Poster frame painted before the video loads
   og-image.png        Open Graph and Twitter share image, 1200x630
   xeh-symbol-with-bg.svg  XEH symbol on a black tile, for light surfaces
   xeh-symbol-no-bg.svg    XEH symbol without a background, for dark surfaces

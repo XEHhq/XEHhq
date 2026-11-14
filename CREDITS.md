@@ -19,9 +19,10 @@ Fonts, libraries, and tools used by this project, with their licenses.
 
 ## Media
 
-- The DEVdots showreel video at `public/dots/devdots.mp4` is provided by XEH
-  for the DEVdots showreel section and is served from this site at
-  `/dots/devdots.mp4`.
+- The DEVdots showreel in `public/dots/` is a 10-second cut (seconds 5 to 15)
+  of the DEVdots recording provided by XEH, re-encoded as three renditions
+  without audio, with a poster frame extracted from the same cut. It is served
+  from this site under `/dots/`.
 - The XEH symbol artwork in `public/xeh-symbol-*.svg` ships in two variants,
   a black tile for light surfaces and a background-free glyph for dark
   surfaces, and doubles as the favicon and share image artwork.
