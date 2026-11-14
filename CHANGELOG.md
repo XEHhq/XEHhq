@@ -6,7 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
-No pending changes. The first release section below holds the initial work.
+### Added
+
+- Showreel section after the link cards: /SEE_IT_WORKING heading, a
+  description of the in-development DEVdots showreel, a 16:9 frame that
+  scales with scroll position via requestAnimationFrame, and a plain video
+  element that plays only while on screen. Until NEXT_PUBLIC_DOTS_VIDEO_URL
+  is set, a dashed placeholder explains how to enable the video. No video
+  file is committed.
+- Floating pill navbar with three islands (brand, numbered links, tools),
+  route-based active state, GitLab link without a number and with a corner
+  arrow, a full-width mobile sheet that closes on route change and locks
+  body scroll, and an Escape key shortcut.
+- opencode.ai-style home page frame: left-aligned hero, four link cards,
+  showreel, what-is section with lead examples, get-started command block,
+  stats row, and final start-here row. orgweb's own copy fills every slot.
+
+### Changed
+
+- Primary typeface switched to Xanh Mono (weight 400, latin and vietnamese,
+  no synthetic bold), with Inter kept as the secondary typeface.
+- Corner radii moved to a 10px scale for cards, buttons, inputs, code
+  blocks, stats, and image frames, 6px for small elements, and a pill for
+  the navbar, with squircle corner shape as progressive enhancement.
 
 ## 0.1.0 - 2026-11-14
 

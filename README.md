@@ -1,13 +1,15 @@
 # [ORG NAME] Website
 
-The organization website: a single-page site covering the hero, the DEVdots
-featured project, focus areas, engineering philosophy, technology stack, and
-the open source contribution band.
+The organization website: a single-page site covering the hero, four link
+cards, the DEVdots showreel, a what-is section, focus areas, engineering
+philosophy, technology stack, and the open source contribution band.
 
-Built with Next.js 15, TypeScript, Tailwind CSS v4, Source Code Pro, and Inter.
-Black and white, no gradients, rounded corners throughout. Source Code Pro is
-the primary typeface for display text, nav, and labels, and Inter is the
-secondary typeface for body copy.
+Built with Next.js 15, TypeScript, Tailwind CSS v4, Xanh Mono, and Inter.
+Black and white, no gradients, rounded corners throughout. Xanh Mono is the
+primary typeface for display text, nav, and commands, and Inter is the
+secondary typeface for body copy. Xanh Mono ships weight 400 only, so the
+site never requests a heavier weight for it; emphasis comes from color,
+size, and letter spacing.
 
 ## Quick start
 
@@ -42,36 +44,44 @@ The same file also holds the tagline, description, nav links, GitHub URL, and
 contact email. Leave `githubUrl` or `contactEmail` as an empty string and the
 matching link hides itself.
 
-## DEVdots demo video
+## DEVdots showreel video
 
-The DEVdots section shows a placeholder frame until the demo video exists.
-After the first deploy, upload the video to the Vercel CDN, then set its URL
-in `src/config/site.ts`:
+The showreel section renders a dashed placeholder until the demo video
+exists. No video file is committed to this repository. After the first
+deploy, upload the video to the deployment's own CDN and set the URL through
+environment variables in the Vercel project, in both Production and Preview:
 
-```ts
-export const devdots = {
-  ...
-  videoUrl: "", // <- paste the CDN URL here, e.g. https://.../devdots.mp4
-};
+```bash
+NEXT_PUBLIC_DOTS_VIDEO_URL=/dots/devdots.mp4
+NEXT_PUBLIC_DOTS_VIDEO_POSTER=/dots/devdots.webp
 ```
 
-Once set, the section renders the video muted, looping, and autoplaying inside
-the rounded frame. No other change is needed.
+The section reads `NEXT_PUBLIC_DOTS_VIDEO_URL` on the client. Once set, it
+renders the video muted, looping, and autoplaying inside the 16:9 frame, and
+pauses it whenever it scrolls out of view. No other change is needed.
+
+The variables are documented in `.env.example` for local development.
 
 ## Project structure
 
 ```
 src/
   app/
-    layout.tsx        Root layout, Inter font, metadata
+    layout.tsx        Root layout, Xanh Mono and Inter fonts, metadata
     page.tsx          Section composition
-    globals.css       Tailwind, theme tokens, intro and reveal animations
+    globals.css       Tailwind, theme tokens, radius scale, animations
   components/
     intro.tsx         Black curtain that lifts into the site, once per session
-    site-header.tsx   Sticky nav with wordmark and links
-    hero.tsx          Big headings with staggered reveal
-    devdots.tsx       Featured project section with video placeholder
-    sections.tsx      About, focus areas, tech stack
+    site-header.tsx   Floating pill navbar with three islands, mobile sheet
+    hero.tsx          Left-aligned hero with a big headline
+    link-cards.tsx    Four link cards under the hero
+    showreel.tsx      Scroll-linked 16:9 video frame with placeholder
+    what-is.tsx       What-is section with lead examples
+    get-started.tsx   Get-started command block
+    stats.tsx         Stats row
+    start-here.tsx    Final start-here row
+    focus-areas.tsx   Filterable focus area grid
+    sections.tsx      Technology stack
     closing.tsx       Philosophy, open source band
     site-footer.tsx   Footer with org variable
   config/
@@ -80,13 +90,17 @@ src/
 
 ## Design rules
 
-- Inter is the only font, loaded with `next/font` in `src/app/layout.tsx`.
+- Xanh Mono is the primary typeface (weight 400 only, no synthetic bold) and
+  Inter is the secondary typeface, both loaded with `next/font` in
+  `src/app/layout.tsx`.
 - Palette is black and white only: white surfaces, `neutral-950` text, thin
   `neutral-200` borders. No gradients.
-- Corners are symmetric and rounded: `rounded-3xl` for cards and frames,
-  `rounded-full` for pills and buttons.
-- Motion respects `prefers-reduced-motion`: the intro curtain is skipped and
-  reveal animations are disabled.
+- Corners follow a 10px scale for cards, buttons, inputs, code blocks, stats,
+  and image frames, 6px for small elements, and a pill for the navbar, set
+  through radius tokens in `globals.css`, with `corner-shape: squircle` as a
+  progressive enhancement over the border-radius fallback.
+- Motion respects `prefers-reduced-motion`: the intro curtain is skipped, the
+  showreel stays at full size, and reveal animations are disabled.
 
 ## Design reference
 
