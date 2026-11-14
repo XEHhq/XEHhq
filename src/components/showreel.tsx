@@ -1,20 +1,67 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { showreel, devdots } from "@/config/site";
 
 /**
- * Showreel section. The video ships in the repository at
- * public/dots/devdots.mp4 and is served from the deployment itself.
- * NEXT_PUBLIC_DOTS_VIDEO_URL overrides the source, and
- * NEXT_PUBLIC_DOTS_VIDEO_POSTER adds a poster frame.
+ * Showreel section. The video ships in the repository as three renditions
+ * of the 5s-15s cut of the original clip:
+ *
+ * - /dots/devdots-480.mp4 for small screens and data-saver connections
+ * - /dots/devdots-720.mp4 for medium screens
+ * - /dots/devdots.mp4 for large screens
+ *
+ * NEXT_PUBLIC_DOTS_VIDEO_URL overrides the source entirely, and
+ * NEXT_PUBLIC_DOTS_VIDEO_POSTER overrides the poster. The poster is
+ * rendered by the server; the source is picked on the client from the
+ * viewport width so the player downloads only what the device needs.
  */
+const renditions = {
+  small: "/dots/devdots-480.mp4",
+  medium: "/dots/devdots-720.mp4",
+  large: "/dots/devdots.mp4",
+};
+
+function pickVideoSource(): string {
+  const connection = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  const effective = connection?.effectiveType;
+
+  if (
+    connection?.saveData ||
+    effective === "slow-2g" ||
+    effective === "2g"
+  ) {
+    return renditions.small;
+  }
+
+  const width = window.innerWidth;
+  if (width <= 640) {
+    return renditions.small;
+  }
+  if (width <= 1024) {
+    return renditions.medium;
+  }
+  return renditions.large;
+}
+
 export function Showreel() {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const videoUrl = process.env.NEXT_PUBLIC_DOTS_VIDEO_URL || "/dots/devdots.mp4";
-  const poster = process.env.NEXT_PUBLIC_DOTS_VIDEO_POSTER || undefined;
+  const overrideUrl = process.env.NEXT_PUBLIC_DOTS_VIDEO_URL || "";
+  const [videoUrl, setVideoUrl] = useState<string>(overrideUrl);
+  const poster =
+    process.env.NEXT_PUBLIC_DOTS_VIDEO_POSTER || "/dots/devdots-poster.jpg";
+
+  // Pick the rendition once the viewport is known. Runs on the client only.
+  useEffect(() => {
+    if (overrideUrl) return;
+    setVideoUrl(pickVideoSource());
+  }, [overrideUrl]);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -108,7 +155,7 @@ export function Showreel() {
           <video
             ref={videoRef}
             className="aspect-video w-full object-cover"
-            src={videoUrl}
+            src={videoUrl || undefined}
             poster={poster}
             autoPlay
             muted
