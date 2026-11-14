@@ -4,8 +4,10 @@ The organization website: a single-page site covering the hero, the DEVdots
 featured project, focus areas, engineering philosophy, technology stack, and
 the open source contribution band.
 
-Built with Next.js 15, TypeScript, Tailwind CSS v4, and Inter. Black and
-white, no gradients, rounded corners throughout.
+Built with Next.js 15, TypeScript, Tailwind CSS v4, Source Code Pro, and Inter.
+Black and white, no gradients, rounded corners throughout. Source Code Pro is
+the primary typeface for display text, nav, and labels, and Inter is the
+secondary typeface for body copy.
 
 ## Quick start
 
@@ -85,3 +87,11 @@ src/
   `rounded-full` for pills and buttons.
 - Motion respects `prefers-reduced-motion`: the intro curtain is skipped and
   reveal animations are disabled.
+
+## Design reference
+
+The section order and layout rhythm follow a modern landing page pattern: an
+announcement pill, a full height hero, a featured project block, a filterable
+card grid, a dark trust band, and a large footer wordmark. All code, copy,
+fonts, and styling on this site are original. No text, images, logos, or code
+from any reference site were copied.

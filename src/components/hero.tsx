@@ -1,18 +1,21 @@
 import Link from "next/link";
-import { hero } from "@/config/site";
+import { hero, devdots } from "@/config/site";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100svh-4rem)] items-center">
-      <div className="mx-auto w-full max-w-6xl px-6 py-24">
-        <p
-          className="fade-in text-xs font-medium uppercase tracking-[0.3em] text-neutral-500"
+    <section className="flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center text-center">
+      <div className="container-site py-24">
+        <Link
+          href="/#devdots"
+          className="pill fade-in inline-flex items-center gap-2 border border-neutral-200 py-1.5 pl-2 pr-4 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400"
           style={{ ["--reveal-delay" as string]: "900ms" }}
         >
-          {hero.eyebrow}
-        </p>
+          <span className="h-1.5 w-1.5 rounded-full bg-neutral-950" />
+          {devdots.name}, our Linux UI, is under development
+          <span aria-hidden>-&gt;</span>
+        </Link>
 
-        <h1 className="mt-8 max-w-5xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
+        <h1 className="display-1 font-display mx-auto mt-10 max-w-5xl text-balance font-semibold text-neutral-950">
           {hero.headline.map((line, i) => (
             <span
               key={line}
@@ -25,29 +28,20 @@ export function Hero() {
         </h1>
 
         <p
-          className="fade-in mt-8 max-w-xl text-lg leading-relaxed text-neutral-500"
+          className="fade-in mx-auto mt-8 max-w-md text-base leading-relaxed text-neutral-500"
           style={{ ["--reveal-delay" as string]: "1400ms" }}
         >
           {hero.sub}
         </p>
 
-        <div
-          className="fade-in mt-10 flex flex-wrap items-center gap-3"
+        <Link
+          href={hero.primaryCta.href}
+          className="pill fade-in mx-auto mt-10 inline-flex items-center gap-2 bg-neutral-950 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700"
           style={{ ["--reveal-delay" as string]: "1550ms" }}
         >
-          <Link
-            href={hero.primaryCta.href}
-            className="rounded-full bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-neutral-700"
-          >
-            {hero.primaryCta.label}
-          </Link>
-          <Link
-            href="/#open-source"
-            className="rounded-full border border-neutral-200 px-6 py-3 text-sm font-medium text-neutral-950 transition-colors hover:bg-neutral-100"
-          >
-            Open source
-          </Link>
-        </div>
+          {hero.primaryCta.label}
+          <span aria-hidden>-&gt;</span>
+        </Link>
       </div>
     </section>
   );

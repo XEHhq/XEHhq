@@ -9,19 +9,19 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <div className="container-site flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="flex items-center gap-1" aria-hidden>
-            <span className="h-1.5 w-1.5 rounded-full bg-neutral-950" />
-            <span className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
-            <span className="h-1.5 w-1.5 rounded-full bg-neutral-200" />
+            <span className="h-2 w-2 rounded-full bg-neutral-950" />
+            <span className="h-2 w-2 rounded-full bg-neutral-400" />
+            <span className="h-2 w-2 rounded-full bg-neutral-200" />
           </span>
-          <span className="text-sm font-semibold tracking-tight">
+          <span className="font-display text-sm font-semibold tracking-tight">
             {org.name}
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 md:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -31,16 +31,12 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          {org.githubUrl && (
-            <a
-              href={org.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-neutral-950 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700"
-            >
-              GitHub
-            </a>
-          )}
+          <Link
+            href="/#open-source"
+            className="pill bg-neutral-950 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-neutral-700"
+          >
+            Contribute
+          </Link>
         </nav>
 
         <button
@@ -69,18 +65,6 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
-            {org.githubUrl && (
-              <li>
-                <a
-                  href={org.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-medium text-neutral-950"
-                >
-                  GitHub
-                </a>
-              </li>
-            )}
           </ul>
         </nav>
       )}

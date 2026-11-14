@@ -1,19 +1,14 @@
 import { devdots } from "@/config/site";
 
-/**
- * Featured project: DEVdots, the Linux UI under development.
- * The video frame renders the CDN video once devdots.videoUrl is set,
- * otherwise it shows a placeholder until the upload happens.
- */
 export function DevdotsSection() {
   return (
-    <section id="devdots" className="scroll-mt-20 border-y border-neutral-200">
-      <div className="mx-auto max-w-6xl px-6 py-24">
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-neutral-500">
+    <section id="devdots" className="scroll-mt-20 border-t border-neutral-200">
+      <div className="container-site py-24">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="font-display text-xs font-medium uppercase tracking-[0.3em] text-neutral-500">
             Featured project
           </p>
-          <span className="flex items-center gap-2 rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium text-neutral-600">
+          <span className="pill inline-flex items-center gap-2 border border-neutral-200 py-1.5 pl-2 pr-4 text-xs font-medium text-neutral-600">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neutral-400 opacity-60" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-neutral-600" />
@@ -22,16 +17,23 @@ export function DevdotsSection() {
           </span>
         </div>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:items-end">
-          <h2 className="text-5xl font-semibold tracking-tight sm:text-6xl">
-            {devdots.name}
-          </h2>
-          <p className="max-w-xl text-lg leading-relaxed text-neutral-500 lg:justify-self-end">
+        <h2 className="display-2 font-display mt-8 max-w-4xl font-semibold">
+          <span className="text-neutral-950">{devdots.name}.</span>{" "}
+          <span className="text-neutral-400">Our Linux UI, built in the open.</span>
+        </h2>
+
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-end">
+          <p className="max-w-md text-base leading-relaxed text-neutral-500 lg:col-span-4">
             {devdots.description}
+          </p>
+          <p className="text-sm leading-relaxed text-neutral-400 lg:col-span-4">
+            We will publish the video here once the site is live and the CDN
+            copy is ready. The build in progress focuses on defaults that stay
+            out of your way.
           </p>
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50">
+        <div className="frame mt-14 overflow-hidden border border-neutral-200 bg-neutral-50">
           {devdots.videoUrl ? (
             <video
               className="aspect-video w-full object-cover"
@@ -51,7 +53,7 @@ export function DevdotsSection() {
               <p className="text-sm text-neutral-500">
                 Demo video coming soon
               </p>
-              <p className="text-xs uppercase tracking-[0.25em] text-neutral-400">
+              <p className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-neutral-400">
                 {devdots.name} in motion
               </p>
             </div>

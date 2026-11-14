@@ -21,8 +21,13 @@ No pending changes. The first release section below holds the initial work.
 - Hero with large headings, staggered line reveal, and two calls to action.
 - DEVdots section marked as under development, with a rounded video frame that
   renders a Vercel CDN video once its URL is set in the site config.
-- Black and white design system: Inter font, neutral palette, thin borders,
-  symmetric rounded corners, no gradients.
+- Black and white design system: Source Code Pro for display text and Inter
+  for body copy, neutral palette, thin borders, symmetric rounded corners, no
+  gradients.
+- Sections follow a single landing page rhythm: announcement pill, full
+  height hero, featured DEVdots project with video placeholder, about block,
+  filterable focus area grid, principles list, stack columns, dark open
+  source band, closing CTA, and footer with a large wordmark.
 - Production build verified with `npm run build`.
 - SEO scaffolding: robots.txt, sitemap.xml, and Open Graph/Twitter metadata
   driven by `org.siteUrl`.
