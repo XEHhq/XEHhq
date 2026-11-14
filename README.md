@@ -1,4 +1,4 @@
-# [ORG NAME] Website
+# XEH website
 
 The organization website: a single-page site covering the hero, four link
 cards, the DEVdots showreel, a what-is section, focus areas, engineering
@@ -13,7 +13,13 @@ size, and letter spacing.
 
 ## Quick start
 
+The source lives at https://gitlab.com/xehhq/xehhq, on the `dev` branch. It
+moved there from bitzzdev/orgweb; the old repository is frozen at its previous
+state.
+
 ```bash
+git clone git@gitlab.com:xehhq/xehhq.git
+cd xehhq
 npm install
 npm run dev
 ```
@@ -31,17 +37,18 @@ The org name is a single variable in `src/config/site.ts`:
 
 ```ts
 export const org = {
-  name: "DEVdots", // <- change this
+  name: "XEH", // <- change this
+  tag: "hq", // small pill beside the wordmark in the navbar
   ...
 };
 ```
 
 The nav wordmark, hero intro overlay, metadata title, and footer copyright all
 read from `org.name`. Change it in one place and the whole site follows. The
-current value is a working placeholder, not a final name.
+`tag` value renders as a small pill beside the wordmark in the navbar only.
 
-The same file also holds the tagline, description, nav links, GitHub URL, and
-contact email. Leave `githubUrl` or `contactEmail` as an empty string and the
+The same file also holds the tagline, description, nav links, GitLab URL, and
+contact email. Leave `gitlabUrl` or `contactEmail` as an empty string and the
 matching link hides itself.
 
 ## DEVdots showreel video
@@ -72,7 +79,7 @@ src/
     globals.css       Tailwind, theme tokens, radius scale, animations
   components/
     intro.tsx         Black curtain that lifts into the site, once per session
-    site-header.tsx   Floating pill navbar with three islands, mobile sheet
+    site-header.tsx   Separated island navbar, mobile sheet under 1024px
     hero.tsx          Left-aligned hero with a big headline
     link-cards.tsx    Four link cards under the hero
     showreel.tsx      Scroll-linked 16:9 video frame with placeholder

@@ -6,9 +6,15 @@
 export const org = {
   /**
    * The organization name. This is the variable to change.
-   * It currently holds a working placeholder: rename it before launch.
+   * The wordmark is set as the letters XEH in Xanh Mono. The symbol
+   * arrives later; until then the word mark is the whole identity.
    */
-  name: "DEVdots",
+  name: "XEH",
+  /**
+   * Short brand tag shown next to the wordmark in the navbar. It reads
+   * as a small mono pill beside the XEH letter mark.
+   */
+  tag: "hq",
   tagline: "Engineering beyond the ordinary.",
   description:
     "An independent open-source software organization building Linux tools, developer utilities, frontend systems, and practical software.",
@@ -16,7 +22,7 @@ export const org = {
    * Public links. Leave a value as an empty string to hide the link.
    */
   githubUrl: "",
-  gitlabUrl: "https://gitlab.com/bitzzdev/orgweb",
+  gitlabUrl: "https://gitlab.com/xehhq",
   contactEmail: "",
   /**
    * Production base URL, without a trailing slash. Used for the sitemap and
@@ -122,8 +128,8 @@ export const getStarted = {
   heading: "Get started",
   body: "Run the site locally with three commands.",
   commands: [
-    "git clone git@gitlab.com:bitzzdev/orgweb.git",
-    "cd orgweb",
+    "git clone git@gitlab.com:xehhq/xehhq.git",
+    "cd xehhq",
     "npm install",
     "npm run dev",
   ],

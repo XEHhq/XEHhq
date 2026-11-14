@@ -22,6 +22,9 @@ function CornerArrow({ className = "h-3 w-3" }: { className?: string }) {
   );
 }
 
+const island =
+  "r-card flex h-[46px] items-center border border-neutral-200 bg-white/90 shadow-sm backdrop-blur";
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [hash, setHash] = useState("");
@@ -59,75 +62,84 @@ export function SiteHeader() {
   const isActive = (href: string) => current === href;
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-      <div className="r-pill flex h-14 max-w-3xl items-center gap-2 border border-neutral-200 bg-white/90 px-3 backdrop-blur shadow-sm sm:gap-4 sm:px-4">
+    <header className="fixed inset-x-0 top-4 z-50">
+      {/* Three separated floating islands: brand, links, tools. */}
+      <nav
+        className="container-site flex items-center justify-between gap-3"
+        aria-label="Primary"
+      >
         {/* Brand island */}
-        <Link href="/" className="flex items-center gap-2 px-2">
+        <Link
+          href="/"
+          aria-label={`${org.name} home`}
+          className={`${island} shrink-0 gap-2.5 px-4`}
+        >
           <span className="flex items-center gap-1" aria-hidden>
             <span className="h-2 w-2 rounded-full bg-neutral-950" />
             <span className="h-2 w-2 rounded-full bg-neutral-400" />
             <span className="h-2 w-2 rounded-full bg-neutral-200" />
           </span>
-          <span className="font-primary text-sm text-neutral-950">{org.name}</span>
+          <span className="font-primary text-sm tracking-wide text-neutral-950">
+            {org.name}
+          </span>
+          <span className="r-small inline-flex items-center border border-neutral-200 bg-neutral-50 px-1.5 py-0.5">
+            <span className="font-primary text-[0.6rem] uppercase leading-none tracking-[0.2em] text-neutral-500">
+              {org.tag}
+            </span>
+          </span>
         </Link>
 
         {/* Links island, hidden below 1024px */}
-        <nav
-          className="hidden items-center gap-1 lg:flex"
-          aria-label="Primary"
+        <div
+          className={`${island} hidden gap-1 px-2 lg:flex`}
+          aria-label="Sections"
         >
-          {nav.map((item, i) => {
+          {nav.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "true" : undefined}
-                className={`r-pill px-3 py-1.5 text-xs transition-colors ${
+                className={`r-pill px-3.5 py-1.5 text-xs transition-colors ${
                   active
                     ? "bg-neutral-950 text-white"
                     : "text-neutral-500 hover:text-neutral-950"
                 }`}
               >
-                <span className="font-primary tracking-widest text-[0.65rem] align-[0.08em]">
-                  [{String(i + 1).padStart(2, "0")}]
-                </span>{" "}
                 <span className="font-primary">{item.label}</span>
               </Link>
             );
           })}
+        </div>
+
+        {/* Tools island: GitLab links out, hamburger below 1024px */}
+        <div className={`${island} shrink-0 gap-1 px-2`}>
           <a
             href={org.gitlabUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="r-pill inline-flex items-center gap-1 px-3 py-1.5 text-xs text-neutral-500 transition-colors hover:text-neutral-950"
+            className="r-pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-neutral-600 transition-colors hover:text-neutral-950"
           >
             <span className="font-primary">GitLab</span>
-            <CornerArrow />
-          </a>
-        </nav>
-
-        {/* Tools island */}
-        <div className="flex items-center gap-2">
-          <a
-            href={org.gitlabUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="r-pill inline-flex h-8 items-center gap-1.5 border border-neutral-200 px-3 text-xs text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-950"
-            aria-label="Repository on GitLab"
-          >
-            <span className="font-primary">Repo</span>
             <CornerArrow />
           </a>
           <button
             type="button"
             onClick={() => setOpen(open ? false : true)}
-            className="r-pill flex h-8 w-8 items-center justify-center border border-neutral-200 text-neutral-950 transition-colors hover:border-neutral-400 lg:hidden"
+            className="r-pill flex h-9 w-9 items-center justify-center text-neutral-950 transition-colors hover:bg-neutral-100 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-sheet"
           >
-            <svg viewBox="0 0 16 16" aria-hidden className="h-4 w-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+            <svg
+              viewBox="0 0 16 16"
+              aria-hidden
+              className="h-4 w-4"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            >
               {open ? (
                 <>
                   <path d="M3 3l10 10" />
@@ -143,16 +155,16 @@ export function SiteHeader() {
             </svg>
           </button>
         </div>
-      </div>
+      </nav>
 
       {/* Full-width sheet below 1024px */}
       {open && (
         <div
           id="mobile-sheet"
-          className="fixed inset-x-0 top-[4.5rem] bottom-0 z-40 flex flex-col bg-white px-6 pb-10 pt-6 lg:hidden"
+          className="fixed inset-x-0 top-[5.25rem] bottom-0 z-40 flex flex-col bg-white px-6 pb-10 pt-6 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col">
-            {nav.map((item, i) => {
+            {nav.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
@@ -164,9 +176,6 @@ export function SiteHeader() {
                     active ? "text-neutral-950" : "text-neutral-500"
                   }`}
                 >
-                  <span className="text-xs tracking-widest">
-                    [{String(i + 1).padStart(2, "0")}]
-                  </span>
                   {item.label}
                 </Link>
               );
@@ -177,7 +186,6 @@ export function SiteHeader() {
               rel="noopener noreferrer"
               className="flex items-center gap-2 border-b border-neutral-200 py-4 font-primary text-lg text-neutral-500"
             >
-              <span className="text-xs tracking-widest">--</span>
               GitLab
               <CornerArrow className="h-4 w-4" />
             </a>

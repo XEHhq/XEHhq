@@ -14,16 +14,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   element that plays only while on screen. Until NEXT_PUBLIC_DOTS_VIDEO_URL
   is set, a dashed placeholder explains how to enable the video. No video
   file is committed.
-- Floating pill navbar with three islands (brand, numbered links, tools),
-  route-based active state, GitLab link without a number and with a corner
-  arrow, a full-width mobile sheet that closes on route change and locks
-  body scroll, and an Escape key shortcut.
+- Separated island navbar in the town.com style: three floating squircle
+  islands (brand, links, tools) with 10px corners, unnumbered links, no
+  repository call to action, and route-based active state. The brand island
+  carries the XEH wordmark in Xanh Mono beside a small hq tag pill, and the
+  tools island holds the single external action, a GitLab link with a corner
+  arrow. Below 1024px a full-width sheet replaces the link island, closes on
+  route change and Escape, and locks body scroll while open.
 - opencode.ai-style home page frame: left-aligned hero, four link cards,
   showreel, what-is section with lead examples, get-started command block,
-  stats row, and final start-here row. orgweb's own copy fills every slot.
+  stats row, and final start-here row. XEH's own copy fills every slot.
 
 ### Changed
 
+- Organization rebranded to XEH. `org.name` now reads XEH, `org.tag` holds the
+  hq tag shown beside the wordmark in the navbar, the public GitLab link
+  points at gitlab.com/xehhq, and the get-started commands clone
+  xehhq/xehhq.
+- Repository moved from bitzzdev/orgweb to xehhq/xehhq on GitLab. Both the
+  `dev` and `prod` branches carry the same code, and future updates land on
+  `dev` first.
 - Primary typeface switched to Xanh Mono (weight 400, latin and vietnamese,
   no synthetic bold), with Inter kept as the secondary typeface.
 - Corner radii moved to a 10px scale for cards, buttons, inputs, code
