@@ -117,6 +117,7 @@ src/
     sections.tsx      Technology stack
     closing.tsx       Philosophy, open source band
     site-footer.tsx   Footer with org variable
+    theme-toggle.tsx  Moon and sun button, toggles dark mode
     apple-icon.png    Apple touch icon, the with-bg symbol tile
   config/
     site.ts           Org name variable and all site content
@@ -148,6 +149,12 @@ public/
   background-free variant.
 - Motion respects `prefers-reduced-motion`: the intro curtain is skipped, the
   showreel stays at full size, and reveal animations are disabled.
+- Dark mode inverts the same black-and-white system: the page goes
+  near-black with light text, surfaces raise one step, and the dark bands
+  become light. The toggle sits in the navbar tools island, persists in
+  localStorage, and is applied by an inline script before first paint so
+  there is no flash. With no stored choice, the operating system preference
+  wins. The intro curtain stays black in both themes.
 
 ## Design reference
 

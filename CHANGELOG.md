@@ -22,6 +22,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   larger screens get the 1366x768 file), with data-saver and 2g connections
   pinned to the smallest file, and the audio track removed since the player
   is muted. All renditions are faststart, roughly 342 KB to 984 KB each.
+- Dark mode: semantic color tokens flip with a `dark` class on the html
+  element, set by an inline pre-paint script from localStorage or the
+  operating system preference. A moon and sun toggle in the navbar tools
+  island switches themes, persists the choice, and defaults to the
+  operating system preference when no choice is stored. Every component,
+  from navbar to footer, uses the tokens, so both themes stay inside the
+  black and white system.
 - Separated island navbar in the town.com style: three floating squircle
   islands (brand, links, tools) with 10px corners, unnumbered links, no
   repository call to action, and route-based active state. The brand island
