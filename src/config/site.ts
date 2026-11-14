@@ -1,7 +1,7 @@
 /**
  * Single source of truth for organization identity.
  * Change the values here and the whole site follows:
- * nav wordmark, hero overlay, metadata, footer, and copy.
+ * nav wordmark, hero, metadata, footer, and copy.
  */
 export const org = {
   /**
@@ -11,11 +11,12 @@ export const org = {
   name: "DEVdots",
   tagline: "Engineering beyond the ordinary.",
   description:
-    "An independent open-source engineering organization building Linux tools, developer utilities, frontend systems, and practical software.",
+    "An independent open-source software organization building Linux tools, developer utilities, frontend systems, and practical software.",
   /**
    * Public links. Leave a value as an empty string to hide the link.
    */
   githubUrl: "",
+  gitlabUrl: "https://gitlab.com/bitzzdev/orgweb",
   contactEmail: "",
   /**
    * Production base URL, without a trailing slash. Used for the sitemap and
@@ -29,20 +30,20 @@ export const nav = [
   { label: "Projects", href: "/#devdots" },
   { label: "Focus", href: "/#focus" },
   { label: "Philosophy", href: "/#philosophy" },
-  { label: "Open Source", href: "/#open-source" },
+  { label: "Open source", href: "/#open-source" },
 ];
 
 /**
- * DEVdots, the Linux UI currently under development.
- * Upload the demo video to the Vercel CDN after the first deploy,
- * then paste its URL here. An empty string shows the placeholder frame.
+ * DEVdots, the Linux UI under development.
+ * The showreel video is not part of the repository. It is uploaded to the
+ * deployment's own CDN and served through NEXT_PUBLIC_DOTS_VIDEO_URL, so
+ * nothing here holds a URL.
  */
 export const devdots = {
   name: "DEVdots",
   status: "Under development",
   description:
     "DEVdots is a Linux UI in early development. It grows out of our dotfiles and desktop configuration work, and it shares the same approach as our web components: small composable parts, tuned defaults, and a desktop that stays out of the way.",
-  videoUrl: "",
 };
 
 export const hero = {
@@ -53,5 +54,101 @@ export const hero = {
     "computing experience.",
   ],
   sub: "We build Linux utilities, developer tools, frontend systems, automation, and thoughtfully engineered applications.",
-  primaryCta: { label: "Explore DEVdots", href: "/#devdots" },
+  primaryCta: { label: "See DEVdots", href: "/#devdots" },
+};
+
+/**
+ * Four link cards under the hero. Each card links to a real route on this
+ * site and carries our own wording.
+ */
+export const cards = [
+  {
+    title: "About",
+    body: "Who we are, what we believe software should be, and who it is for.",
+    href: "/#about",
+  },
+  {
+    title: "DEVdots",
+    body: "Our Linux UI, in early development, with a showreel on the way.",
+    href: "/#devdots",
+  },
+  {
+    title: "Focus areas",
+    body: "Linux systems, developer tools, UI systems, and automation.",
+    href: "/#focus",
+  },
+  {
+    title: "Open source",
+    body: "Transparent development, clear licensing, practical documentation.",
+    href: "/#open-source",
+  },
+];
+
+/**
+ * Showreel section copy. The video itself comes from NEXT_PUBLIC_DOTS_VIDEO_URL.
+ */
+export const showreel = {
+  heading: "/SEE_IT_WORKING",
+  body: "DEVdots is our Linux UI in early development. The showreel will play here once the video is uploaded to the Vercel CDN. Until then, a dashed placeholder marks the slot so the layout never breaks.",
+};
+
+/**
+ * What-is section: one lead paragraph plus lead examples drawn from our own
+ * focus areas. No invented products, no invented numbers.
+ */
+export const whatIs = {
+  lead: "an independent open-source engineering organization building practical software for Linux systems, developer workflows, and modern frontends, keeping the work open so people can read it, fork it, and improve it.",
+  examples: [
+    {
+      title: "Arch Linux post-install automation",
+      body: "Scripts and configuration that take a fresh system to a working desktop without guesswork.",
+    },
+    {
+      title: "Command-line utilities",
+      body: "Small tools that remove repetitive steps from everyday development work.",
+    },
+    {
+      title: "Reusable frontend components",
+      body: "React and Next.js building blocks with predictable APIs and accessible defaults.",
+    },
+  ],
+};
+
+/**
+ * Get-started command block. Every command here was run in this repository
+ * during development and is documented in the README.
+ */
+export const getStarted = {
+  heading: "Get started",
+  body: "Run the site locally with three commands.",
+  commands: [
+    "git clone git@gitlab.com:bitzzdev/orgweb.git",
+    "cd orgweb",
+    "npm install",
+    "npm run dev",
+  ],
+};
+
+/**
+ * Stats row. These describe this site, not the organization, because the
+ * content brief forbids inventing adoption or release claims.
+ */
+export const stats = {
+  caption: "This site, measured.",
+  items: [
+    { value: "0", label: "tracking scripts" },
+    { value: "6", label: "focus areas" },
+    { value: "7", label: "engineering principles" },
+    { value: "2", label: "typefaces" },
+  ],
+};
+
+/**
+ * Final start-here row.
+ */
+export const startHere = {
+  heading: "Start here.",
+  body: "Explore DEVdots, read the engineering philosophy, or follow the repository on GitLab.",
+  primary: { label: "Explore DEVdots", href: "/#devdots" },
+  secondary: { label: "Open source", href: "/#open-source" },
 };

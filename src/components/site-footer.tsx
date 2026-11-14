@@ -23,7 +23,7 @@ export function SiteFooter() {
                 <span className="h-2 w-2 rounded-full bg-neutral-400" />
                 <span className="h-2 w-2 rounded-full bg-neutral-200" />
               </span>
-              <span className="font-display text-sm font-semibold tracking-tight">
+              <span className="font-primary text-sm text-neutral-950">
                 {org.name}
               </span>
             </div>
@@ -32,8 +32,8 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <nav className="flex flex-col gap-3">
-            <p className="font-display text-xs font-medium uppercase tracking-[0.25em] text-neutral-400">
+          <nav className="flex flex-col gap-3" aria-label="Footer site">
+            <p className="font-primary text-xs uppercase tracking-[0.25em] text-neutral-400">
               Site
             </p>
             {nav.map((item) => (
@@ -47,8 +47,8 @@ export function SiteFooter() {
             ))}
           </nav>
 
-          <div className="flex flex-col gap-3">
-            <p className="font-display text-xs font-medium uppercase tracking-[0.25em] text-neutral-400">
+          <nav className="flex flex-col gap-3" aria-label="Footer focus">
+            <p className="font-primary text-xs uppercase tracking-[0.25em] text-neutral-400">
               Focus
             </p>
             {focusLinks.map((label) => (
@@ -60,27 +60,31 @@ export function SiteFooter() {
                 {label}
               </Link>
             ))}
-          </div>
+          </nav>
         </div>
 
-        <p className="mt-14 text-sm text-neutral-500">{org.tagline}</p>
+        <p className="mt-14 text-sm text-neutral-500">
+          Built with purpose. Engineered with precision. Open to possibility.
+        </p>
 
-        <div className="overflow-hidden">
-          <p
-            className="display-1 font-display mt-6 whitespace-nowrap font-semibold text-neutral-950"
-            aria-hidden
-          >
+        <div className="overflow-hidden" aria-hidden>
+          <p className="display-1 font-primary mt-6 whitespace-nowrap text-neutral-950">
             {org.name}
           </p>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200 py-8">
           <p className="text-sm text-neutral-500">
-            Built with purpose. Engineered with precision. Open to possibility.
-          </p>
-          <p className="text-sm text-neutral-400">
             &copy; {year} {org.name}. All rights reserved.
           </p>
+          <a
+            href={org.gitlabUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-neutral-500 transition-colors hover:text-neutral-950"
+          >
+            GitLab
+          </a>
         </div>
       </div>
     </footer>
