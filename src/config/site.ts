@@ -27,10 +27,10 @@ export const org = {
   gitlabUrl: "https://gitlab.com/xehhq",
   contactEmail: "",
   /**
-   * Production base URL, without a trailing slash. Used for the sitemap and
-   * social metadata. Set it after the first deploy, e.g. https://example.org
+   * Production base URL, without a trailing slash. Used for the sitemap,
+   * robots.txt, canonical URL, and social metadata.
    */
-  siteUrl: "",
+  siteUrl: "https://xehhq.vercel.app",
 };
 
 export const nav = [
@@ -43,9 +43,8 @@ export const nav = [
 
 /**
  * DEVdots, the Linux UI under development.
- * The showreel video is not part of the repository. It is uploaded to the
- * deployment's own CDN and served through NEXT_PUBLIC_DOTS_VIDEO_URL, so
- * nothing here holds a URL.
+ * The showreel video ships in the repository at public/dots/devdots.mp4 and
+ * is served from the deployment. NEXT_PUBLIC_DOTS_VIDEO_URL overrides it.
  */
 export const devdots = {
   name: "DEVdots",
@@ -77,7 +76,7 @@ export const cards = [
   },
   {
     title: "DEVdots",
-    body: "Our Linux UI, in early development, with a showreel on the way.",
+    body: "Our Linux UI, in early development, with the showreel below.",
     href: "/#devdots",
   },
   {
@@ -93,11 +92,11 @@ export const cards = [
 ];
 
 /**
- * Showreel section copy. The video itself comes from NEXT_PUBLIC_DOTS_VIDEO_URL.
+ * Showreel section copy. The video ships at /dots/devdots.mp4.
  */
 export const showreel = {
   heading: "/SEE_IT_WORKING",
-  body: "DEVdots is our Linux UI in early development. The showreel will play here once the video is uploaded to the Vercel CDN. Until then, a dashed placeholder marks the slot so the layout never breaks.",
+  body: "DEVdots is our Linux UI in early development. The showreel shows it coming together.",
 };
 
 /**

@@ -25,15 +25,31 @@ export const metadata: Metadata = {
   metadataBase: org.siteUrl ? new URL(org.siteUrl) : undefined,
   title: `${org.name} | Engineering beyond the ordinary`,
   description: org.description,
+  applicationName: org.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: org.name,
+    title: `${org.name} | Engineering beyond the ordinary`,
     description: org.description,
     type: "website",
+    url: "/",
+    siteName: org.name,
+    locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "The XEH symbol in white on a near-black background",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: org.name,
+    card: "summary_large_image",
+    title: `${org.name} | Engineering beyond the ordinary`,
     description: org.description,
+    images: ["/og-image.png"],
   },
 };
 
