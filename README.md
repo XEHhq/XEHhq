@@ -53,21 +53,35 @@ matching link hides itself.
 
 ## DEVdots showreel video
 
-The showreel section renders a dashed placeholder until the demo video
-exists. No video file is committed to this repository. After the first
-deploy, upload the video to the deployment's own CDN and set the URL through
-environment variables in the Vercel project, in both Production and Preview:
+The DEVdots showreel is committed to the repository at
+`public/dots/devdots.mp4` and served at `/dots/devdots.mp4`. The showreel
+section renders it in a 16:9 frame, muted, looping, and autoplaying, and
+pauses it whenever it scrolls out of view.
+
+Two environment variables override the defaults, both documented in
+`.env.example`:
 
 ```bash
 NEXT_PUBLIC_DOTS_VIDEO_URL=/dots/devdots.mp4
 NEXT_PUBLIC_DOTS_VIDEO_POSTER=/dots/devdots.webp
 ```
 
-The section reads `NEXT_PUBLIC_DOTS_VIDEO_URL` on the client. Once set, it
-renders the video muted, looping, and autoplaying inside the 16:9 frame, and
-pauses it whenever it scrolls out of view. No other change is needed.
+`NEXT_PUBLIC_DOTS_VIDEO_URL` replaces the video source and
+`NEXT_PUBLIC_DOTS_VIDEO_POSTER` sets a poster frame. Both are optional; the
+video works without either. Motion still respects
+`prefers-reduced-motion`.
 
-The variables are documented in `.env.example` for local development.
+## Search metadata
+
+The site is built to be crawled and shared well:
+
+- `src/app/robots.ts` allows all crawlers and points at the sitemap.
+- `src/app/sitemap.ts` emits the production URL from `org.siteUrl`.
+- `src/app/layout.tsx` sets a canonical URL, Open Graph tags with the
+  `public/og-image.png` share image, and a summary_large_image Twitter card.
+- The favicon is the XEH symbol tile at `src/app/icon.svg`, with
+  `src/app/apple-icon.png` as the Apple touch icon.
+- `org.siteUrl` in `src/config/site.ts` is the single production base URL.
 
 ## Project structure
 
@@ -83,7 +97,7 @@ src/
     site-header.tsx   Separated island navbar, mobile sheet under 1024px
     hero.tsx          Left-aligned hero with a big headline
     link-cards.tsx    Four link cards under the hero
-    showreel.tsx      Scroll-linked 16:9 video frame with placeholder
+    showreel.tsx      Scroll-linked 16:9 video frame
     what-is.tsx       What-is section with lead examples
     get-started.tsx   Get-started command block
     stats.tsx         Stats row
@@ -92,9 +106,12 @@ src/
     sections.tsx      Technology stack
     closing.tsx       Philosophy, open source band
     site-footer.tsx   Footer with org variable
+    apple-icon.png    Apple touch icon, the with-bg symbol tile
   config/
     site.ts           Org name variable and all site content
 public/
+  dots/devdots.mp4    DEVdots showreel video, served at /dots/devdots.mp4
+  og-image.png        Open Graph and Twitter share image, 1200x630
   xeh-symbol-with-bg.svg  XEH symbol on a black tile, for light surfaces
   xeh-symbol-no-bg.svg    XEH symbol without a background, for dark surfaces
 ```

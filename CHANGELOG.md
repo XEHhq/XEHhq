@@ -11,9 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Showreel section after the link cards: /SEE_IT_WORKING heading, a
   description of the in-development DEVdots showreel, a 16:9 frame that
   scales with scroll position via requestAnimationFrame, and a plain video
-  element that plays only while on screen. Until NEXT_PUBLIC_DOTS_VIDEO_URL
-  is set, a dashed placeholder explains how to enable the video. No video
-  file is committed.
+  element that plays only while on screen. The DEVdots showreel video is
+  committed at `public/dots/devdots.mp4` and served from the deployment at
+  `/dots/devdots.mp4`; `NEXT_PUBLIC_DOTS_VIDEO_URL` and
+  `NEXT_PUBLIC_DOTS_VIDEO_POSTER` can override it.
 - Separated island navbar in the town.com style: three floating squircle
   islands (brand, links, tools) with 10px corners, unnumbered links, no
   repository call to action, and route-based active state. The brand island
@@ -28,6 +29,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `public/xeh-symbol-no-bg.svg`), used in the navbar brand island, the
   intro curtain, and the footer, with the tile variant also served as the
   favicon through `src/app/icon.svg`.
+- Search and share metadata: `org.siteUrl` set to the production URL so
+  robots.txt, the sitemap, and the canonical URL resolve correctly, a
+  canonical link tag, Open Graph tags with a 1200x630 share image at
+  `public/og-image.png`, a summary_large_image Twitter card, and an Apple
+  touch icon at `src/app/apple-icon.png`.
+
+### Removed
+
+- The dashed showreel placeholder in the DEVdots section. The showreel video
+  ships with the repository at `public/dots/devdots.mp4`.
 
 ### Changed
 
