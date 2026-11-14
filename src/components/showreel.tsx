@@ -132,25 +132,25 @@ export function Showreel() {
     <section
       id="devdots"
       aria-labelledby="showreel-heading"
-      className="scroll-mt-24 border-t border-neutral-200"
+      className="scroll-mt-24 border-t border-line"
     >
       <div className="container-site py-20">
-        <p className="font-primary text-xs uppercase tracking-[0.3em] text-neutral-500">
+        <p className="font-primary text-xs uppercase tracking-[0.3em] text-muted">
           {devdots.name}
         </p>
         <h2
           id="showreel-heading"
-          className="display-2 font-primary mt-4 text-neutral-950"
+          className="display-2 font-primary mt-4 text-ink"
         >
           {showreel.heading}
         </h2>
-        <p className="mt-4 max-w-md leading-relaxed text-neutral-500">
+        <p className="mt-4 max-w-md leading-relaxed text-muted">
           {showreel.body}
         </p>
 
         <div
           ref={frameRef}
-          className="r-frame will-change-transform mt-12 overflow-hidden border border-neutral-200"
+          className="r-frame will-change-transform mt-12 overflow-hidden border border-line"
         >
           <video
             ref={videoRef}

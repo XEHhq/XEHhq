@@ -29,13 +29,13 @@ export function LinkCards() {
           <Link
             key={card.title}
             href={card.href}
-            className="r-card group flex flex-col border border-neutral-200 p-6 transition-colors hover:border-neutral-400"
+            className="r-card group flex flex-col border border-line p-6 transition-colors hover:border-line-strong"
           >
             <div className="flex items-center justify-between gap-4">
-              <h2 className="font-primary text-sm text-neutral-950">{card.title}</h2>
-              <CornerArrow className="h-4 w-4 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <h2 className="font-primary text-sm text-ink">{card.title}</h2>
+              <CornerArrow className="h-4 w-4 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-neutral-500">{card.body}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">{card.body}</p>
           </Link>
         ))}
       </div>

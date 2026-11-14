@@ -42,12 +42,12 @@ export function FocusAreas() {
   const shown = active === "All" ? areas : areas.filter((a) => a.tag === active);
 
   return (
-    <section id="focus" className="scroll-mt-24 border-t border-neutral-200">
+    <section id="focus" className="scroll-mt-24 border-t border-line">
       <div className="container-site py-20">
-        <p className="font-primary text-xs uppercase tracking-[0.3em] text-neutral-500">
+        <p className="font-primary text-xs uppercase tracking-[0.3em] text-muted">
           What we build
         </p>
-        <h2 className="display-2 font-primary mt-4 text-neutral-950">
+        <h2 className="display-2 font-primary mt-4 text-ink">
           One philosophy, many surfaces.
         </h2>
 
@@ -59,8 +59,8 @@ export function FocusAreas() {
               onClick={() => setActive(f)}
               className={`r-pill px-4 py-2 text-xs transition-colors ${
                 active === f
-                  ? "bg-neutral-950 text-white"
-                  : "border border-neutral-200 text-neutral-600 hover:border-neutral-400"
+                  ? "bg-invert text-on-invert"
+                  : "border border-line text-soft hover:border-line-strong"
               }`}
             >
               <span className="font-primary">{f}</span>
@@ -72,20 +72,20 @@ export function FocusAreas() {
           {shown.map((area, i) => (
             <div
               key={area.title}
-              className="r-card flex flex-col border border-neutral-200 p-6 transition-colors hover:bg-neutral-50"
+              className="r-card flex flex-col border border-line p-6 transition-colors hover:bg-chip"
             >
               <div className="flex items-center justify-between">
-                <span className="font-primary text-xs text-neutral-400">
+                <span className="font-primary text-xs text-faint">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="r-small bg-neutral-100 px-2.5 py-1 text-[0.65rem] text-neutral-500">
+                <span className="r-small bg-raise px-2.5 py-1 text-[0.65rem] text-muted">
                   <span className="font-primary">{area.tag}</span>
                 </span>
               </div>
-              <h3 className="display-3 font-primary mt-8 text-neutral-950">
+              <h3 className="display-3 font-primary mt-8 text-ink">
                 {area.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-500">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 {area.body}
               </p>
             </div>

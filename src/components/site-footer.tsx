@@ -13,7 +13,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-neutral-200">
+    <footer className="border-t border-line">
       <div className="container-site pt-16">
         <div className="grid gap-12 md:grid-cols-3">
           <div className="max-w-sm">
@@ -22,26 +22,26 @@ export function SiteFooter() {
                 src="/xeh-symbol-with-bg.svg"
                 alt=""
                 aria-hidden
-                className="r-small h-5 w-5"
+                className="r-small h-5 w-5 border border-line"
               />
-              <span className="font-primary text-sm text-neutral-950">
+              <span className="font-primary text-sm text-ink">
                 {org.name}
               </span>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-neutral-500">
+            <p className="mt-4 text-sm leading-relaxed text-muted">
               {org.description}
             </p>
           </div>
 
           <nav className="flex flex-col gap-3" aria-label="Footer site">
-            <p className="font-primary text-xs uppercase tracking-[0.25em] text-neutral-400">
+            <p className="font-primary text-xs uppercase tracking-[0.25em] text-faint">
               Site
             </p>
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm text-neutral-500 transition-colors hover:text-neutral-950"
+                className="text-sm text-muted transition-colors hover:text-ink"
               >
                 {item.label}
               </Link>
@@ -49,14 +49,14 @@ export function SiteFooter() {
           </nav>
 
           <nav className="flex flex-col gap-3" aria-label="Footer focus">
-            <p className="font-primary text-xs uppercase tracking-[0.25em] text-neutral-400">
+            <p className="font-primary text-xs uppercase tracking-[0.25em] text-faint">
               Focus
             </p>
             {focusLinks.map((label) => (
               <Link
                 key={label}
                 href="/#focus"
-                className="text-sm text-neutral-500 transition-colors hover:text-neutral-950"
+                className="text-sm text-muted transition-colors hover:text-ink"
               >
                 {label}
               </Link>
@@ -64,25 +64,25 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <p className="mt-14 text-sm text-neutral-500">
+        <p className="mt-14 text-sm text-muted">
           Built with purpose. Engineered with precision. Open to possibility.
         </p>
 
         <div className="overflow-hidden" aria-hidden>
-          <p className="display-1 font-primary mt-6 whitespace-nowrap text-neutral-950">
+          <p className="display-1 font-primary mt-6 whitespace-nowrap text-ink">
             {org.name}
           </p>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200 py-8">
-          <p className="text-sm text-neutral-500">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line py-8">
+          <p className="text-sm text-muted">
             &copy; {year} {org.name}. All rights reserved.
           </p>
           <a
             href={org.gitlabUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-neutral-500 transition-colors hover:text-neutral-950"
+            className="text-sm text-muted transition-colors hover:text-ink"
           >
             GitLab
           </a>

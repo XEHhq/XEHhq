@@ -6,26 +6,26 @@ import { org, startHere } from "@/config/site";
  */
 export function StartHere() {
   return (
-    <section className="border-t border-neutral-200">
+    <section className="border-t border-line">
       <div className="container-site flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-xl">
-          <h2 className="display-2 font-primary text-neutral-950">
+          <h2 className="display-2 font-primary text-ink">
             {startHere.heading}
           </h2>
-          <p className="mt-4 leading-relaxed text-neutral-500">
+          <p className="mt-4 leading-relaxed text-muted">
             {startHere.body}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href={startHere.primary.href}
-            className="r-button bg-neutral-950 px-6 py-3 text-sm text-white transition-colors hover:bg-neutral-700"
+            className="r-button bg-invert px-6 py-3 text-sm text-on-invert transition-colors hover:bg-invert-hover"
           >
             <span className="font-primary">{startHere.primary.label}</span>
           </Link>
           <Link
             href={startHere.secondary.href}
-            className="r-button border border-neutral-200 px-6 py-3 text-sm text-neutral-950 transition-colors hover:bg-neutral-100"
+            className="r-button border border-line px-6 py-3 text-sm text-ink transition-colors hover:bg-raise"
           >
             <span className="font-primary">{startHere.secondary.label}</span>
           </Link>
@@ -34,7 +34,7 @@ export function StartHere() {
               href={org.gitlabUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="r-button border border-neutral-200 px-6 py-3 text-sm text-neutral-950 transition-colors hover:bg-neutral-100"
+              className="r-button border border-line px-6 py-3 text-sm text-ink transition-colors hover:bg-raise"
             >
               <span className="font-primary">GitLab</span>
               <span aria-hidden>-&gt;</span>

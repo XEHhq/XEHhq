@@ -4,6 +4,25 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-xanh-mono), ui-monospace, SFMono-Regular, Menlo,
     monospace;
+
+  /* Semantic colors, resolved through the theme variables in :root and .dark. */
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-glass: var(--surface-glass);
+  --color-chip: var(--chip);
+  --color-raise: var(--raise);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-invert: var(--invert);
+  --color-on-invert: var(--on-invert);
+  --color-on-invert-soft: var(--on-invert-soft);
+  --color-on-invert-raise: var(--on-invert-raise);
+  --color-invert-line: var(--invert-line);
+  --color-invert-hover: var(--invert-hover);
 }
 
 :root {
@@ -17,6 +36,48 @@
   --display-3: clamp(1.125rem, 2vw, 1.375rem);
   --gutter: 1.5rem;
   --max-width: 72rem;
+
+  /* Light theme: the black-on-white system defaults. */
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-glass: rgb(255 255 255 / 0.9);
+  --chip: #fafafa;
+  --raise: #f5f5f5;
+  --line: #e5e5e5;
+  --line-strong: #d4d4d4;
+  --ink: #0a0a0a;
+  --soft: #404040;
+  --muted: #737373;
+  --faint: #a3a3a3;
+  --invert: #0a0a0a;
+  --on-invert: #ffffff;
+  --on-invert-soft: #d4d4d4;
+  --on-invert-raise: #e5e5e5;
+  --invert-line: #404040;
+  --invert-hover: #404040;
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark theme: the same system, inverted. */
+  --page: #0b0b0b;
+  --surface: #141414;
+  --surface-glass: rgb(20 20 20 / 0.9);
+  --chip: #1b1b1b;
+  --raise: #1f1f1f;
+  --line: #2b2b2b;
+  --line-strong: #3a3a3a;
+  --ink: #ececec;
+  --soft: #c9c9c9;
+  --muted: #a3a3a3;
+  --faint: #8a8a8a;
+  --invert: #ececec;
+  --on-invert: #0a0a0a;
+  --on-invert-soft: #525252;
+  --on-invert-raise: #262626;
+  --invert-line: #cfcfcf;
+  --invert-hover: #c9c9c9;
+  color-scheme: dark;
 }
 
 html {
@@ -24,10 +85,16 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: #0a0a0a;
+  background: var(--page);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--invert);
+  color: var(--on-invert);
 }
 
 /* Xanh Mono is primary: headings, nav, labels, buttons, commands. */

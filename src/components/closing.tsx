@@ -61,24 +61,24 @@ const contributions = [
 
 export function Philosophy() {
   return (
-    <section id="philosophy" className="scroll-mt-24 border-t border-neutral-200">
+    <section id="philosophy" className="scroll-mt-24 border-t border-line">
       <div className="container-site py-20">
-        <h2 className="display-2 font-primary text-neutral-950">
+        <h2 className="display-2 font-primary text-ink">
           How we engineer.
         </h2>
 
         <div className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
           {principles.map((p, i) => (
-            <div key={p.title} className="border-t border-neutral-200 pt-6">
+            <div key={p.title} className="border-t border-line pt-6">
               <div className="flex items-baseline justify-between gap-6">
-                <h3 className="font-primary text-sm text-neutral-950">
+                <h3 className="font-primary text-sm text-ink">
                   {p.title}
                 </h3>
-                <span className="font-primary text-xs text-neutral-400">
+                <span className="font-primary text-xs text-faint">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-500">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 {p.body}
               </p>
             </div>
@@ -91,16 +91,16 @@ export function Philosophy() {
 
 export function OpenSource() {
   return (
-    <section id="open-source" className="scroll-mt-24 border-t border-neutral-200">
+    <section id="open-source" className="scroll-mt-24 border-t border-line">
       <div className="container-site pb-20">
-        <div className="r-frame bg-neutral-950 px-8 py-16 text-center sm:px-16">
-          <p className="font-primary text-xs uppercase tracking-[0.3em] text-neutral-500">
+        <div className="r-frame bg-invert px-8 py-16 text-center sm:px-16">
+          <p className="font-primary text-xs uppercase tracking-[0.3em] text-on-invert-soft">
             Open source
           </p>
-          <h2 className="display-2 font-primary mx-auto mt-6 max-w-2xl text-white">
+          <h2 className="display-2 font-primary mx-auto mt-6 max-w-2xl text-on-invert">
             Built in the open, better with contributors.
           </h2>
-          <p className="mx-auto mt-6 max-w-xl leading-relaxed text-neutral-400">
+          <p className="mx-auto mt-6 max-w-xl leading-relaxed text-on-invert-soft">
             Useful software grows stronger when people can examine it, report
             problems, and propose improvements. Every repository aims for clear
             documentation, understandable install steps, and transparent
@@ -111,12 +111,12 @@ export function OpenSource() {
             {trustPoints.map((t) => (
               <div key={t.title} className="flex items-start gap-4">
                 <span
-                  className="mt-1 h-2 w-2 shrink-0 rounded-full bg-white"
+                  className="mt-1 h-2 w-2 shrink-0 rounded-full bg-on-invert"
                   aria-hidden
                 />
                 <div>
-                  <h3 className="font-primary text-sm text-white">{t.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">
+                  <h3 className="font-primary text-sm text-on-invert">{t.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-on-invert-soft">
                     {t.body}
                   </p>
                 </div>
@@ -128,7 +128,7 @@ export function OpenSource() {
             {contributions.map((c) => (
               <li
                 key={c}
-                className="r-pill border border-neutral-700 px-4 py-1.5 text-sm text-neutral-300"
+                className="r-pill border border-invert-line px-4 py-1.5 text-sm text-on-invert-soft"
               >
                 {c}
               </li>
@@ -140,7 +140,7 @@ export function OpenSource() {
               href={org.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="r-button mt-10 inline-flex items-center gap-2 bg-white px-6 py-3 text-sm text-neutral-950 transition-colors hover:bg-neutral-200"
+              className="r-button mt-10 inline-flex items-center gap-2 bg-on-invert px-6 py-3 text-sm text-ink transition-colors hover:bg-on-invert-raise"
             >
               <span className="font-primary">Visit us on GitHub</span>
               <span aria-hidden>-&gt;</span>

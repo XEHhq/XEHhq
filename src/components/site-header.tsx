@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, org } from "@/config/site";
+import { ThemeToggle } from "./theme-toggle";
 
 function CornerArrow({ className = "h-3 w-3" }: { className?: string }) {
   return (
@@ -23,7 +24,7 @@ function CornerArrow({ className = "h-3 w-3" }: { className?: string }) {
 }
 
 const island =
-  "r-card flex h-[46px] items-center border border-neutral-200 bg-white/90 shadow-sm backdrop-blur";
+  "r-card flex h-[46px] items-center border border-line bg-surface-glass shadow-sm backdrop-blur";
 
 // Pull the "#id" part out of a href so the active state can follow clicks.
 function hashFromHref(href: string) {
@@ -99,13 +100,13 @@ export function SiteHeader() {
             src="/xeh-symbol-with-bg.svg"
             alt=""
             aria-hidden
-            className="r-small h-5 w-5"
+            className="r-small h-5 w-5 border border-line"
           />
-          <span className="font-primary text-sm tracking-wide text-neutral-950">
+          <span className="font-primary text-sm tracking-wide text-ink">
             {org.name}
           </span>
-          <span className="r-small inline-flex items-center border border-neutral-200 bg-neutral-50 px-1.5 py-0.5">
-            <span className="font-primary text-[0.6rem] uppercase leading-none tracking-[0.2em] text-neutral-500">
+          <span className="r-small inline-flex items-center border border-line bg-chip px-1.5 py-0.5">
+            <span className="font-primary text-[0.6rem] uppercase leading-none tracking-[0.2em] text-muted">
               {org.tag}
             </span>
           </span>
@@ -125,8 +126,8 @@ export function SiteHeader() {
                 aria-current={active ? "location" : undefined}
                 className={`r-pill px-3.5 py-1.5 text-xs transition-colors ${
                   active
-                    ? "bg-neutral-950 text-white"
-                    : "text-neutral-500 hover:text-neutral-950"
+                    ? "bg-invert text-on-invert"
+                    : "text-muted hover:text-ink"
                 }`}
               >
                 <span className="font-primary">{item.label}</span>
@@ -135,13 +136,14 @@ export function SiteHeader() {
           })}
         </div>
 
-        {/* Tools island: GitLab links out, hamburger below 1024px */}
+        {/* Tools island: GitLab links out, theme toggle, hamburger below 1024px */}
         <div className={`${island} shrink-0 gap-1 px-2`}>
+          <ThemeToggle />
           <a
             href={org.gitlabUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="r-pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-neutral-600 transition-colors hover:text-neutral-950"
+            className="r-pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-soft transition-colors hover:text-ink"
           >
             <span className="font-primary">GitLab</span>
             <CornerArrow />
@@ -149,7 +151,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen(open ? false : true)}
-            className="r-pill flex h-9 w-9 items-center justify-center text-neutral-950 transition-colors hover:bg-neutral-100 lg:hidden"
+            className="r-pill flex h-9 w-9 items-center justify-center text-ink transition-colors hover:bg-raise lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-sheet"
@@ -183,7 +185,7 @@ export function SiteHeader() {
       {open && (
         <div
           id="mobile-sheet"
-          className="fixed inset-x-0 top-[5.25rem] bottom-0 z-40 flex flex-col bg-white px-6 pb-10 pt-6 lg:hidden"
+          className="fixed inset-x-0 top-[5.25rem] bottom-0 z-40 flex flex-col bg-surface px-6 pb-10 pt-6 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col">
             {nav.map((item) => {
@@ -194,8 +196,8 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "location" : undefined}
-                  className={`flex items-baseline gap-4 border-b border-neutral-200 py-4 font-primary text-lg ${
-                    active ? "text-neutral-950" : "text-neutral-500"
+                  className={`flex items-baseline gap-4 border-b border-line py-4 font-primary text-lg ${
+                    active ? "text-ink" : "text-muted"
                   }`}
                 >
                   {item.label}
@@ -206,7 +208,7 @@ export function SiteHeader() {
               href={org.gitlabUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 border-b border-neutral-200 py-4 font-primary text-lg text-neutral-500"
+              className="flex items-center gap-2 border-b border-line py-4 font-primary text-lg text-muted"
             >
               GitLab
               <CornerArrow className="h-4 w-4" />

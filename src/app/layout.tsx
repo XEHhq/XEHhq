@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Xanh_Mono } from "next/font/google";
 import { org } from "@/config/site";
 import "./globals.css";
@@ -20,6 +20,15 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+const themeScript = `(function(){try{var t=localStorage.getItem("xeh-theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");}catch(e){}})();`;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: org.siteUrl ? new URL(org.siteUrl) : undefined,
@@ -60,7 +69,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${xanhMono.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {children}
+      </body>
     </html>
   );
 }
