@@ -25,17 +25,38 @@ function CornerArrow({ className = "h-3 w-3" }: { className?: string }) {
 const island =
   "r-card flex h-[46px] items-center border border-neutral-200 bg-white/90 shadow-sm backdrop-blur";
 
+// Pull the "#id" part out of a href so the active state can follow clicks.
+function hashFromHref(href: string) {
+  const i = href.indexOf("#");
+  return i === -1 ? "" : href.slice(i);
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [hash, setHash] = useState("");
   const [open, setOpen] = useState(false);
 
-  // Track the hash so anchor links can participate in the active state.
+  // Sync the hash from any in-page anchor so the active state follows every
+  // navigation, including next/link client clicks that skip hashchange.
   useEffect(() => {
-    setHash(window.location.hash);
-    const onHashChange = () => setHash(window.location.hash);
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.('a[href^="/#"]');
+      if (a) setHash(hashFromHref(a.getAttribute("href") || ""));
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  // Keep the hash current on mount and on back/forward navigation.
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    window.addEventListener("popstate", syncHash);
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      window.removeEventListener("popstate", syncHash);
+    };
   }, []);
 
   // Close the sheet on route change and lock body scroll while it is open.
@@ -100,7 +121,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={active ? "true" : undefined}
+                aria-current={active ? "location" : undefined}
                 className={`r-pill px-3.5 py-1.5 text-xs transition-colors ${
                   active
                     ? "bg-neutral-950 text-white"
@@ -171,7 +192,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  aria-current={active ? "true" : undefined}
+                  aria-current={active ? "location" : undefined}
                   className={`flex items-baseline gap-4 border-b border-neutral-200 py-4 font-primary text-lg ${
                     active ? "text-neutral-950" : "text-neutral-500"
                   }`}
