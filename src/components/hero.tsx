@@ -5,7 +5,9 @@ type Member = (typeof team)[number];
 
 /**
  * Inline portrait tile, after the reference hero's woven-image headline.
- * Grayscale by default, color on hover, with the person's label beneath.
+ * Width is set in em so the tile scales with the headline font and the
+ * row composition holds at every breakpoint. Grayscale by default, color
+ * on hover, with the person's label beneath from sm up.
  */
 function MemberTile({ member, delay }: { member: Member; delay: number }) {
   return (
@@ -14,10 +16,10 @@ function MemberTile({ member, delay }: { member: Member; delay: number }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Visit ${member.name}'s profile`}
-      className="r-card fade-in group inline-flex w-28 flex-col border border-line bg-surface transition-colors hover:border-line-strong sm:w-32 md:w-40"
+      className="fade-in group inline-flex w-[1.6em] shrink-0 flex-col sm:w-[2em]"
       style={{ ["--reveal-delay" as string]: `${delay}ms` }}
     >
-      <span className="block aspect-[4/5] overflow-hidden">
+      <span className="r-card block aspect-[4/5] overflow-hidden border border-line bg-surface transition-colors group-hover:border-line-strong">
         <img
           src={member.image}
           alt={`${member.name}, ${member.role}`}
@@ -27,7 +29,7 @@ function MemberTile({ member, delay }: { member: Member; delay: number }) {
           className="h-full w-full object-cover object-top grayscale transition-[filter] duration-300 group-hover:grayscale-0"
         />
       </span>
-      <span className="font-primary mt-1.5 block text-center text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+      <span className="font-primary mt-1.5 hidden text-center text-[0.65rem] uppercase tracking-[0.15em] text-muted sm:block">
         {member.label}
       </span>
     </a>
@@ -46,7 +48,7 @@ function HeadlineRow({
 }) {
   return (
     <span
-      className={`line-rise flex flex-wrap items-center gap-x-5 gap-y-3 ${
+      className={`line-rise flex flex-wrap items-center gap-x-[0.35em] gap-y-3 ${
         align === "end" ? "justify-end" : ""
       }`}
       style={{ ["--reveal-delay" as string]: `${delay}ms` }}
@@ -96,7 +98,7 @@ export function Hero() {
         </h1>
 
         <div
-          className="fade-in mx-auto mt-12 max-w-xl text-center"
+          className="fade-in mx-auto mt-10 max-w-xl text-center"
           style={{ ["--reveal-delay" as string]: "1600ms" }}
         >
           <p className="leading-relaxed text-muted">
