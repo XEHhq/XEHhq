@@ -1,7 +1,68 @@
 import Link from "next/link";
-import { hero, devdots, team } from "@/config/site";
+import { devdots, hero, team } from "@/config/site";
+
+type Member = (typeof team)[number];
+
+/**
+ * Inline portrait tile, after the reference hero's woven-image headline.
+ * Grayscale by default, color on hover, with the person's label beneath.
+ */
+function MemberTile({ member, delay }: { member: Member; delay: number }) {
+  return (
+    <a
+      href={member.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Visit ${member.name}'s profile`}
+      className="r-card fade-in group inline-flex w-28 flex-col border border-line bg-surface transition-colors hover:border-line-strong sm:w-32 md:w-40"
+      style={{ ["--reveal-delay" as string]: `${delay}ms` }}
+    >
+      <span className="block aspect-[4/5] overflow-hidden">
+        <img
+          src={member.image}
+          alt={`${member.name}, ${member.role}`}
+          width={member.width}
+          height={member.height}
+          loading="lazy"
+          className="h-full w-full object-cover object-top grayscale transition-[filter] duration-300 group-hover:grayscale-0"
+        />
+      </span>
+      <span className="font-primary mt-1.5 block text-center text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+        {member.label}
+      </span>
+    </a>
+  );
+}
+
+/** Row of the display headline, words interleaved with portrait tiles. */
+function HeadlineRow({
+  children,
+  align = "start",
+  delay,
+}: {
+  children: React.ReactNode;
+  align?: "start" | "end";
+  delay: number;
+}) {
+  return (
+    <span
+      className={`line-rise flex flex-wrap items-center gap-x-5 gap-y-3 ${
+        align === "end" ? "justify-end" : ""
+      }`}
+      style={{ ["--reveal-delay" as string]: `${delay}ms` }}
+    >
+      {children}
+    </span>
+  );
+}
 
 export function Hero() {
+  const [dev, biswajit, abhilasha] = team;
+  const highlight = hero.highlight;
+  const at = highlight ? hero.sub.indexOf(highlight) : -1;
+  const before = at > 0 ? hero.sub.slice(0, at) : at === 0 ? "" : hero.sub;
+  const after = at > 0 ? hero.sub.slice(at + (highlight?.length ?? 0)) : "";
+
   return (
     <section className="flex min-h-[calc(100svh-6rem)] flex-col justify-center">
       <div className="container-site py-24">
@@ -15,70 +76,45 @@ export function Hero() {
           <span aria-hidden>-&gt;</span>
         </Link>
 
-        <h1 className="display-1 font-primary mt-8 max-w-3xl text-ink">
-          {hero.headline.map((line, i) => (
-            <span
-              key={line}
-              className="line-rise block"
-              style={{ ["--reveal-delay" as string]: `${1000 + i * 120}ms` }}
-            >
-              {line}
-            </span>
-          ))}
+        <h1 className="display-1 font-primary mt-10 text-ink [overflow-wrap:anywhere]">
+          <HeadlineRow delay={1000}>
+            <span>Engineering tools</span>
+            <MemberTile member={biswajit} delay={1100} />
+          </HeadlineRow>
+          <HeadlineRow delay={1120}>
+            <span>for a</span>
+            <MemberTile member={abhilasha} delay={1220} />
+            <span>better</span>
+          </HeadlineRow>
+          <HeadlineRow delay={1240} align="end">
+            <MemberTile member={dev} delay={1340} />
+            <span>computing</span>
+          </HeadlineRow>
+          <HeadlineRow delay={1360} align="end">
+            <span>experience.</span>
+          </HeadlineRow>
         </h1>
 
-        <p
-          className="fade-in mt-8 max-w-md leading-relaxed text-muted"
-          style={{ ["--reveal-delay" as string]: "1400ms" }}
+        <div
+          className="fade-in mx-auto mt-12 max-w-xl text-center"
+          style={{ ["--reveal-delay" as string]: "1600ms" }}
         >
-          {hero.sub}
-        </p>
-
-        <Link
-          href={hero.primaryCta.href}
-          className="r-button fade-in mt-10 inline-flex items-center gap-2 bg-invert px-6 py-3 text-sm text-on-invert transition-colors hover:bg-invert-hover"
-          style={{ ["--reveal-delay" as string]: "1550ms" }}
-        >
-          <span className="font-primary">{hero.primaryCta.label}</span>
-          <span aria-hidden>-&gt;</span>
-        </Link>
-
-        <div className="mt-14">
-          <p
-            className="font-primary fade-in text-[0.65rem] uppercase tracking-[0.3em] text-faint"
-            style={{ ["--reveal-delay" as string]: "1650ms" }}
-          >
-            The team
+          <p className="leading-relaxed text-muted">
+            {before}
+            {at >= 0 && highlight ? (
+              <span className="r-small bg-invert px-1.5 py-0.5 text-on-invert">
+                {highlight}
+              </span>
+            ) : null}
+            {after}
           </p>
-          <ul className="mt-4 grid max-w-xl grid-cols-3 gap-4 sm:gap-6">
-            {team.map((member) => (
-              <li key={member.name}>
-                <a
-                  href={member.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block text-center"
-                >
-                  <span className="r-card block aspect-[4/5] overflow-hidden border border-line transition-colors group-hover:border-line-strong">
-                    <img
-                      src={member.image}
-                      alt={`${member.name}, ${member.role}`}
-                      width={member.width}
-                      height={member.height}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top grayscale transition-[filter] duration-300 group-hover:grayscale-0"
-                    />
-                  </span>
-                  <span className="mt-2.5 block font-primary text-xs text-ink">
-                    {member.name}
-                  </span>
-                  <span className="mt-1 block text-[0.65rem] leading-snug text-muted">
-                    {member.role}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <Link
+            href={hero.primaryCta.href}
+            className="r-button mt-8 inline-flex items-center gap-2 bg-invert px-6 py-3 text-sm text-on-invert transition-colors hover:bg-invert-hover"
+          >
+            <span className="font-primary">{hero.primaryCta.label}</span>
+            <span aria-hidden>-&gt;</span>
+          </Link>
         </div>
       </div>
     </section>

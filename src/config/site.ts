@@ -61,17 +61,25 @@ export const hero = {
     "computing experience.",
   ],
   sub: "We build Linux utilities, developer tools, frontend systems, automation, and thoughtfully engineered applications.",
+  /**
+   * Phrase inside sub rendered as an inverted highlight, in the style of
+   * the reference hero. Empty string renders sub as plain text.
+   */
+  highlight: "thoughtfully engineered applications",
   primaryCta: { label: "See DEVdots", href: "/#devdots" },
 };
 
 /**
- * The team shown in the hero. Names and roles are plain, no invented
- * claims. Images live in public/team/, rendered with a grayscale filter.
+ * The team shown in the hero. Order matters for the hero slots: Dev takes
+ * the third headline row, Biswajit the first, Abhilasha the second with her
+ * epithet label. Images live in public/team/, rendered with a grayscale
+ * filter that releases on hover.
  */
 export const team = [
   {
     name: "Dev Borah",
     role: "Founder and lead developer",
+    label: "DEV BORAH",
     image: "/team/dev-borah.jpg",
     width: 560,
     height: 560,
@@ -80,6 +88,7 @@ export const team = [
   {
     name: "Biswajit Tanti",
     role: "Product lead and developer",
+    label: "BISWAJIT TANTI",
     image: "/team/biswajit-tanti.jpg",
     width: 560,
     height: 476,
@@ -88,6 +97,7 @@ export const team = [
   {
     name: "Abhilasha Ray",
     role: "Marketing head",
+    label: "LADY OF THE TEAM",
     image: "/team/abhilasha-ray.jpg",
     width: 560,
     height: 560,
