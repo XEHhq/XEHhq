@@ -172,3 +172,11 @@ reference's handwriting label font, and the reference's colored highlight
 becomes an inverted black-and-white chip. All code, copy, fonts, and styling
 on this site are original. No text, images, logos, or code from any reference
 site were copied.
+
+## License
+
+Every product released under XEH is free for personal use, including
+changed versions, as long as they are not showcased publicly. Showcasing
+a product publicly requires giving credit to the XEH organization.
+Commercial use requires a paid license, as a one-time purchase or a
+periodic fee. The full terms are in LICENSE.

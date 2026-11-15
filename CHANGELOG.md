@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+- License: the placeholder all-rights-reserved file is replaced by the
+  XEH product license. Products stay free for personal use, changed or
+  not, while they are not showcased publicly; public showcase requires
+  credit to the XEH organization; commercial use requires buying a
+  license as a one-time purchase or a periodic fee.
+
 ### Added
 
 - Showreel section after the link cards: /SEE_IT_WORKING heading, a
