@@ -140,10 +140,10 @@ export function OpenSource() {
               href={org.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="r-button mt-10 inline-flex items-center gap-2 bg-on-invert px-6 py-3 text-sm text-ink transition-colors hover:bg-on-invert-raise"
+              className="r-button group mt-10 inline-flex items-center gap-2 bg-on-invert px-6 py-3 text-sm text-ink transition-colors hover:bg-on-invert-raise"
             >
               <span className="font-primary">Visit us on GitHub</span>
-              <span aria-hidden>-&gt;</span>
+              <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
             </a>
           )}
         </div>

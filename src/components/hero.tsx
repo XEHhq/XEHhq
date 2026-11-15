@@ -34,12 +34,12 @@ export function Hero() {
       <div className="container-site py-24">
         <Link
           href="/#devdots"
-          className="r-pill fade-in inline-flex items-center gap-2 border border-line py-1.5 pl-2 pr-4 text-xs text-soft transition-colors hover:border-line-strong"
+          className="r-pill fade-in group inline-flex items-center gap-2 border border-line py-1.5 pl-2 pr-4 text-xs text-soft transition-colors hover:border-line-strong"
           style={{ ["--reveal-delay" as string]: "900ms" }}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-invert" />
           <span className="font-primary">{devdots.name}, our Linux UI, is under development</span>
-          <span aria-hidden>&rarr;</span>
+          <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
         </Link>
 
         <h1 className="display-1 font-primary mt-10 text-ink [overflow-wrap:anywhere]">
@@ -69,10 +69,10 @@ export function Hero() {
           </p>
           <Link
             href={hero.primaryCta.href}
-            className="r-button mt-8 inline-flex items-center gap-2 bg-invert px-6 py-3 text-sm text-on-invert transition-colors hover:bg-invert-hover"
+            className="r-button group mt-8 inline-flex items-center gap-2 bg-invert px-6 py-3 text-sm text-on-invert transition-colors hover:bg-invert-hover"
           >
             <span className="font-primary">{hero.primaryCta.label}</span>
-            <span aria-hidden>&rarr;</span>
+            <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
           </Link>
         </div>
       </div>

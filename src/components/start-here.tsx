@@ -34,10 +34,10 @@ export function StartHere() {
               href={org.gitlabUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="r-button border border-line px-6 py-3 text-sm text-ink transition-colors hover:bg-raise"
+              className="r-button group inline-flex items-center gap-2 border border-line px-6 py-3 text-sm text-ink transition-colors hover:bg-raise"
             >
               <span className="font-primary">GitLab</span>
-              <span aria-hidden>-&gt;</span>
+              <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
             </Link>
           )}
         </div>

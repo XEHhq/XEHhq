@@ -40,6 +40,10 @@ export function TeamRect() {
   }, [index, paused]);
 
   const onPointerDown = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    // Buttons and links inside the frame need their own pointer events,
+    // or the capture below would steal clicks from the scroll handle.
+    const target = event.target instanceof Element ? event.target : null;
+    if (target && target.closest("button, a")) return;
     startY.current = event.clientY;
     event.currentTarget.setPointerCapture(event.pointerId);
   }, []);
@@ -67,7 +71,7 @@ export function TeamRect() {
 
         <div className="r-frame mt-12 grid overflow-hidden border border-line md:grid-cols-2">
           <div
-            className="relative min-h-[20rem] border-b border-line md:min-h-[32rem] md:border-b-0 md:border-r select-none touch-pan-y cursor-grab active:cursor-grabbing"
+            className="relative min-h-[24rem] border-b border-line sm:min-h-[28rem] md:min-h-[32rem] md:border-b-0 md:border-r select-none touch-pan-y cursor-grab active:cursor-grabbing"
             role="group"
             aria-label="Team portraits, auto-scrolling, swipe up to see the next portrait"
             tabIndex={0}
@@ -83,18 +87,34 @@ export function TeamRect() {
             }}
           >
             {team.map((m, i) => (
-              <img
+              <div
                 key={m.name}
-                src={m.image}
-                alt={i === index ? `${m.name}, ${m.role}` : ""}
-                aria-hidden={i !== index}
-                width={m.width}
-                height={m.height}
-                loading="lazy"
-                className={`absolute inset-0 h-full w-full object-cover object-top grayscale transition-[opacity,filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  i === index ? "opacity-100 grayscale-0" : "pointer-events-none opacity-0 grayscale"
+                className={`absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  i === index ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
-              />
+              >
+                {/* Small screens: fill the frame behind a contained portrait so no face is cropped. */}
+                <img
+                  src={m.image}
+                  alt=""
+                  aria-hidden="true"
+                  width={m.width}
+                  height={m.height}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full scale-110 object-cover object-top grayscale opacity-70 blur-2xl md:hidden"
+                />
+                <img
+                  src={m.image}
+                  alt={i === index ? `${m.name}, ${m.role}` : ""}
+                  aria-hidden={i !== index}
+                  width={m.width}
+                  height={m.height}
+                  loading="lazy"
+                  className={`absolute inset-0 h-full w-full p-6 grayscale transition-[filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] object-contain md:p-0 md:object-cover md:object-top ${
+                    i === index ? "grayscale-0" : "grayscale"
+                  }`}
+                />
+              </div>
             ))}
             <span
               aria-hidden="true"
@@ -172,9 +192,12 @@ export function TeamRect() {
                 href={member.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-primary text-ink transition-colors hover:text-muted"
+                className="group inline-flex items-center gap-1.5 text-sm font-primary text-ink transition-colors hover:text-muted"
               >
-                {member.name.split(" ")[0]}&nbsp;&rarr;
+                {member.name.split(" ")[0]}
+                <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
+                  &rarr;
+                </span>
               </a>
               <div className="flex items-center gap-2" role="group" aria-label="Team member selector">
                 {team.map((m, i) => (
