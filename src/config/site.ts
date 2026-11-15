@@ -65,6 +65,37 @@ export const hero = {
 };
 
 /**
+ * The team shown in the hero. Names and roles are plain, no invented
+ * claims. Images live in public/team/, rendered with a grayscale filter.
+ */
+export const team = [
+  {
+    name: "Dev Borah",
+    role: "Founder and lead developer",
+    image: "/team/dev-borah.jpg",
+    width: 560,
+    height: 560,
+    href: "https://bitz.is-a.dev/",
+  },
+  {
+    name: "Biswajit Tanti",
+    role: "Product lead and developer",
+    image: "/team/biswajit-tanti.jpg",
+    width: 560,
+    height: 476,
+    href: "https://biswa.is-a.dev/",
+  },
+  {
+    name: "Abhilasha Ray",
+    role: "Marketing head",
+    image: "/team/abhilasha-ray.jpg",
+    width: 560,
+    height: 560,
+    href: "https://www.instagram.com/bwuberieee/",
+  },
+];
+
+/**
  * Four link cards under the hero. Each card links to a real route on this
  * site and carries our own wording.
  */

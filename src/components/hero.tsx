@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { hero, devdots } from "@/config/site";
+import { hero, devdots, team } from "@/config/site";
 
 export function Hero() {
   return (
@@ -42,6 +42,44 @@ export function Hero() {
           <span className="font-primary">{hero.primaryCta.label}</span>
           <span aria-hidden>-&gt;</span>
         </Link>
+
+        <div className="mt-14">
+          <p
+            className="font-primary fade-in text-[0.65rem] uppercase tracking-[0.3em] text-faint"
+            style={{ ["--reveal-delay" as string]: "1650ms" }}
+          >
+            The team
+          </p>
+          <ul className="mt-4 grid max-w-xl grid-cols-3 gap-4 sm:gap-6">
+            {team.map((member) => (
+              <li key={member.name}>
+                <a
+                  href={member.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block text-center"
+                >
+                  <span className="r-card block aspect-[4/5] overflow-hidden border border-line transition-colors group-hover:border-line-strong">
+                    <img
+                      src={member.image}
+                      alt={`${member.name}, ${member.role}`}
+                      width={member.width}
+                      height={member.height}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top grayscale transition-[filter] duration-300 group-hover:grayscale-0"
+                    />
+                  </span>
+                  <span className="mt-2.5 block font-primary text-xs text-ink">
+                    {member.name}
+                  </span>
+                  <span className="mt-1 block text-[0.65rem] leading-snug text-muted">
+                    {member.role}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
