@@ -106,33 +106,6 @@ export const team = [
 ];
 
 /**
- * Four link cards under the hero. Each card links to a real route on this
- * site and carries our own wording.
- */
-export const cards = [
-  {
-    title: "About",
-    body: "Who we are, what we believe software should be, and who it is for.",
-    href: "/#about",
-  },
-  {
-    title: "DEVdots",
-    body: "Our Linux UI, in early development, with the showreel below.",
-    href: "/#devdots",
-  },
-  {
-    title: "Focus areas",
-    body: "Linux systems, developer tools, UI systems, and automation.",
-    href: "/#focus",
-  },
-  {
-    title: "Open source",
-    body: "Transparent development, clear licensing, practical documentation.",
-    href: "/#open-source",
-  },
-];
-
-/**
  * Showreel section copy. The video ships at /dots/devdots.mp4.
  */
 export const showreel = {
