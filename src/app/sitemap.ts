@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { org } from "@/config/site";
+import { XEHKIT_SLUGS } from "@/app/xehkit/registry";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = org.siteUrl;
@@ -18,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.6,
     },
+    ...XEHKIT_SLUGS.map((slug) => ({
+      url: `${base}/xehkit/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    })),
     {
       url: `${base}/terms`,
       lastModified: new Date(),
