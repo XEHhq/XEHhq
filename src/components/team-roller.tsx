@@ -54,10 +54,13 @@ export function TeamRoller() {
         </span>
       </span>
       <span
-        className="font-primary mt-1.5 hidden text-center text-[0.65rem] uppercase tracking-[0.15em] text-muted sm:block"
+        className="font-primary mt-1.5 block text-center text-[0.65rem] uppercase tracking-[0.15em] text-muted"
         aria-live="polite"
       >
-        {member.label}
+        <div className="leading-tight">
+          <div>{member.name}, {member.role}</div>
+          <div>{member.label}</div>
+        </div>
       </span>
     </a>
   );

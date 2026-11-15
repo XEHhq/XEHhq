@@ -1,6 +1,7 @@
 import { Intro } from "@/components/intro";
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
+import { TeamRect } from "@/components/team-rect";
 import { LinkCards } from "@/components/link-cards";
 import { Showreel } from "@/components/showreel";
 import { WhatIs } from "@/components/what-is";
@@ -19,6 +20,7 @@ export default function Home() {
       <SiteHeader />
       <main className="pt-20">
         <Hero />
+        <TeamRect />
         <LinkCards />
         <Showreel />
         <WhatIs />

@@ -25,7 +25,7 @@ export const org = {
    */
   githubUrl: "",
   gitlabUrl: "https://gitlab.com/xehhq",
-  contactEmail: "",
+  contactEmail: "contact.xeh@gmail.com",
   /**
    * Production base URL, without a trailing slash. Used for the sitemap,
    * robots.txt, canonical URL, and social metadata.
@@ -70,20 +70,20 @@ export const hero = {
 };
 
 /**
- * The team shown in the hero. Order matters for the hero slots: Dev takes
- * the third headline row, Biswajit the first, Abhilasha the second with her
- * epithet label. Images live in public/team/, rendered with a grayscale
- * filter that releases on hover.
+ * The team, in the order the hero used to show them. The order drives the
+ * team rectangle section: Abhilasha first, Biswajit second, Dev third.
+ * Images live in public/team/, rendered with a grayscale filter that
+ * releases on hover.
  */
 export const team = [
   {
-    name: "Dev Borah",
-    role: "Founder and lead developer",
-    label: "DEV BORAH",
-    image: "/team/dev-borah.jpg",
+    name: "Abhilasha Ray",
+    role: "Marketing head",
+    label: "LADY OF THE TEAM",
+    image: "/team/abhilasha-ray.jpg",
     width: 560,
     height: 560,
-    href: "https://bitz.is-a.dev/",
+    href: "https://www.instagram.com/bwuberieee/",
   },
   {
     name: "Biswajit Tanti",
@@ -95,13 +95,13 @@ export const team = [
     href: "https://biswa.is-a.dev/",
   },
   {
-    name: "Abhilasha Ray",
-    role: "Marketing head",
-    label: "LADY OF THE TEAM",
-    image: "/team/abhilasha-ray.jpg",
+    name: "Dev Borah",
+    role: "Founder and lead developer",
+    label: "DEV BORAH",
+    image: "/team/dev-borah.jpg",
     width: 560,
     height: 560,
-    href: "https://www.instagram.com/bwuberieee/",
+    href: "https://bitz.is-a.dev/",
   },
 ];
 

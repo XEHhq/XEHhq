@@ -1,0 +1,150 @@
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import { team } from "@/config/site";
+
+/**
+ * The team rectangle. One half of the frame holds the portrait, the
+ * other holds the info. Swiping the portrait half upward (or using the
+ * arrow button) rolls to the next member; the info follows along.
+ * Order: Abhilasha, Biswajit, Dev.
+ */
+export function TeamRect() {
+  const [index, setIndex] = useState(0);
+  const startY = useRef<number | null>(null);
+  const member = team[index];
+
+  const next = useCallback(() => {
+    setIndex((current) => (current + 1) % team.length);
+  }, []);
+
+  const previous = useCallback(() => {
+    setIndex((current) => (current - 1 + team.length) % team.length);
+  }, []);
+
+  const onPointerDown = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    startY.current = event.clientY;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }, []);
+
+  const onPointerUp = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (startY.current === null) return;
+      const delta = event.clientY - startY.current;
+      startY.current = null;
+      if (delta < -24) next();
+      else if (delta > 24) previous();
+    },
+    [next, previous]
+  );
+
+  return (
+    <section aria-labelledby="team-rect-heading" className="border-t border-line">
+      <div className="container-site py-24">
+        <p className="font-primary text-xs uppercase tracking-[0.3em] text-muted">
+          Team
+        </p>
+        <h2 id="team-rect-heading" className="display-2 font-primary mt-4 text-ink">
+          The people behind the work.
+        </h2>
+
+        <div className="r-frame mt-12 grid overflow-hidden border border-line md:grid-cols-2">
+          <div
+            className="relative min-h-[20rem] border-b border-line md:min-h-[32rem] md:border-b-0 md:border-r select-none touch-pan-y cursor-grab active:cursor-grabbing"
+            role="group"
+            aria-label="Team portraits, swipe up to see the next portrait"
+            tabIndex={0}
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowUp" || event.key === "ArrowRight") next();
+              if (event.key === "ArrowDown" || event.key === "ArrowLeft") previous();
+            }}
+          >
+            {team.map((m, i) => (
+              <img
+                key={m.name}
+                src={m.image}
+                alt={i === index ? `${m.name}, ${m.role}` : ""}
+                aria-hidden={i !== index}
+                width={m.width}
+                height={m.height}
+                loading="lazy"
+                className={`absolute inset-0 h-full w-full object-cover object-top grayscale transition-[opacity,filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  i === index ? "opacity-100 grayscale-0" : "pointer-events-none opacity-0 grayscale"
+                }`}
+              />
+            ))}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-invert/70 via-transparent to-transparent"
+            />
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next team member"
+              className="r-button absolute bottom-5 right-5 inline-flex h-12 w-12 items-center justify-center border border-on-invert-soft/30 bg-invert/60 text-on-invert transition-colors hover:bg-invert"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </div>
+
+          <div className="flex flex-col justify-between gap-10 p-8 md:p-12">
+            <div className="fade-in">
+              <p
+                className="font-primary text-xs uppercase tracking-[0.25em] text-faint"
+                key={`label-${member.name}`}
+              >
+                {member.label}
+              </p>
+              <p
+                className="display-3 font-primary mt-3 text-ink"
+                key={`name-${member.name}`}
+              >
+                {member.name}
+              </p>
+              <p
+                className="mt-2 text-lg text-muted"
+                key={`role-${member.name}`}
+              >
+                {member.role}
+              </p>
+              <p
+                className="mt-6 max-w-md leading-relaxed text-muted"
+                key={`body-${member.name}`}
+              >
+                Interview-free working, but here is what matters. Swipe the portrait upward to rotate the team.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+              <a
+                href={member.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-primary text-ink transition-colors hover:text-muted"
+              >
+                {member.name.split(" ")[0]}&nbsp;&rarr;
+              </a>
+              <div className="flex items-center gap-2" role="group" aria-label="Team member selector">
+                {team.map((m, i) => (
+                  <button
+                    key={m.name}
+                    type="button"
+                    onClick={() => setIndex(i)}
+                    aria-label={`Show ${m.name}`}
+                    aria-pressed={i === index}
+                    className={`h-2 rounded-full transition-all ${
+                      i === index ? "w-6 bg-invert" : "w-2 bg-line"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

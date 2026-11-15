@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nav, org, team } from "@/config/site";
+import { nav, org } from "@/config/site";
 
 const focusLinks = [
   "Linux systems",
@@ -66,26 +66,6 @@ export function SiteFooter() {
               >
                 {label}
               </Link>
-            ))}
-          </nav>
-
-          <nav className="flex flex-col gap-3" aria-label="Footer team">
-            <p className="font-primary text-xs uppercase tracking-[0.25em] text-faint">
-              Team
-            </p>
-            {team.map((member) => (
-              <a
-                key={member.name}
-                href={member.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted transition-colors hover:text-ink"
-              >
-                {member.name}
-                <span className="block text-xs text-faint">
-                  {member.role}
-                </span>
-              </a>
             ))}
           </nav>
         </div>

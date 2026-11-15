@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { devdots, hero } from "@/config/site";
-import { TeamRoller } from "@/components/team-roller";
 
-/** Row of the display headline, words interleaved with the roller tile. */
+/** Row of the display headline. */
 function HeadlineRow({
   children,
   align = "start",
@@ -40,7 +39,7 @@ export function Hero() {
         >
           <span className="h-1.5 w-1.5 rounded-full bg-invert" />
           <span className="font-primary">{devdots.name}, our Linux UI, is under development</span>
-          <span aria-hidden>-&gt;</span>
+          <span aria-hidden>&rarr;</span>
         </Link>
 
         <h1 className="display-1 font-primary mt-10 text-ink [overflow-wrap:anywhere]">
@@ -48,9 +47,7 @@ export function Hero() {
             <span>Engineering tools</span>
           </HeadlineRow>
           <HeadlineRow delay={1120}>
-            <span>for a</span>
-            <TeamRoller />
-            <span>better</span>
+            <span>for a better</span>
           </HeadlineRow>
           <HeadlineRow delay={1240} align="end">
             <span>computing</span>
@@ -78,7 +75,7 @@ export function Hero() {
             className="r-button mt-8 inline-flex items-center gap-2 bg-invert px-6 py-3 text-sm text-on-invert transition-colors hover:bg-invert-hover"
           >
             <span className="font-primary">{hero.primaryCta.label}</span>
-            <span aria-hidden>-&gt;</span>
+            <span aria-hidden>&rarr;</span>
           </Link>
         </div>
       </div>
