@@ -71,7 +71,7 @@ export function TeamRect() {
 
         <div className="r-frame mt-12 grid overflow-hidden border border-line md:grid-cols-2">
           <div
-            className="relative min-h-[24rem] border-b border-line sm:min-h-[28rem] md:min-h-[32rem] md:border-b-0 md:border-r select-none touch-pan-y cursor-grab active:cursor-grabbing"
+            className="relative aspect-square select-none touch-pan-y cursor-grab active:cursor-grabbing border-b border-line md:aspect-auto md:min-h-[32rem] md:border-b-0 md:border-r"
             role="group"
             aria-label="Team portraits, auto-scrolling, swipe up to see the next portrait"
             tabIndex={0}
