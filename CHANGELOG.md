@@ -29,6 +29,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   operating system preference when no choice is stored. Every component,
   from navbar to footer, uses the tokens, so both themes stay inside the
   black and white system.
+- Team row in the hero: Dev Borah (founder and lead developer), Biswajit
+  Tanti (product lead and developer), and Abhilasha Ray (marketing head),
+  each portrait linking to the person's profile. The portraits ship in
+  `public/team/` and render grayscale to match the black-and-white system,
+  with color restored on hover.
 - Separated island navbar in the town.com style: three floating squircle
   islands (brand, links, tools) with 10px corners, unnumbered links, no
   repository call to action, and route-based active state. The brand island

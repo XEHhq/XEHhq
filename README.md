@@ -106,7 +106,7 @@ src/
   components/
     intro.tsx         Black curtain that lifts into the site, once per session
     site-header.tsx   Separated island navbar, mobile sheet under 1024px
-    hero.tsx          Left-aligned hero with a big headline
+    hero.tsx          Left-aligned hero with a big headline and the team row
     link-cards.tsx    Four link cards under the hero
     showreel.tsx      Scroll-linked 16:9 video frame with responsive rendition selection
     what-is.tsx       What-is section with lead examples
@@ -122,6 +122,10 @@ src/
   config/
     site.ts           Org name variable and all site content
 public/
+  team/
+    dev-borah.jpg       Team portrait, founder and lead developer
+    biswajit-tanti.jpg  Team portrait, product lead and developer
+    abhilasha-ray.jpg   Team portrait, marketing head
   dots/
     devdots.mp4         Trimmed showreel, 1366x768 rendition, served at /dots/devdots.mp4
     devdots-720.mp4     Trimmed showreel, 1280x720 rendition

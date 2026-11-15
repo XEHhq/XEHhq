@@ -26,3 +26,6 @@ Fonts, libraries, and tools used by this project, with their licenses.
 - The XEH symbol artwork in `public/xeh-symbol-*.svg` ships in two variants,
   a black tile for light surfaces and a background-free glyph for dark
   surfaces, and doubles as the favicon and share image artwork.
+- The team portraits in `public/team/` are illustrations provided by the
+  team for their hero profiles. The original artists and licenses of the
+  artwork are not recorded here; confirm rights before relying on them.
