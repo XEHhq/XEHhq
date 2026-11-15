@@ -106,7 +106,7 @@ src/
   components/
     intro.tsx         Black curtain that lifts into the site, once per session
     site-header.tsx   Separated island navbar, mobile sheet under 1024px
-    hero.tsx          Left-aligned hero with a big headline and the team row
+    hero.tsx          Full-height hero, headline rows with inline portrait tiles
     link-cards.tsx    Four link cards under the hero
     showreel.tsx      Scroll-linked 16:9 video frame with responsive rendition selection
     what-is.tsx       What-is section with lead examples
@@ -164,6 +164,11 @@ public/
 
 The section order and layout rhythm follow a modern landing page pattern: an
 announcement pill, a full height hero, a featured project block, a filterable
-card grid, a dark trust band, and a large footer wordmark. All code, copy,
-fonts, and styling on this site are original. No text, images, logos, or code
-from any reference site were copied.
+card grid, a dark trust band, and a large footer wordmark. The hero itself
+follows the structure of the town.com home page hero as of 2026-11-15:
+portrait tiles woven between the headline rows, a centered subheadline with a
+highlighted phrase, right-aligned closing rows. Xanh Mono stands in for the
+reference's handwriting label font, and the reference's colored highlight
+becomes an inverted black-and-white chip. All code, copy, fonts, and styling
+on this site are original. No text, images, logos, or code from any reference
+site were copied.
