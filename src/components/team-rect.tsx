@@ -110,7 +110,7 @@ export function TeamRect() {
                   width={m.width}
                   height={m.height}
                   loading="lazy"
-                  className={`absolute inset-0 h-full w-full p-6 grayscale transition-[filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] object-contain md:p-0 md:object-cover md:object-top ${
+                  className={`absolute inset-0 h-full w-full grayscale transition-[filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] object-contain md:object-cover md:object-top ${
                     i === index ? "grayscale-0" : "grayscale"
                   }`}
                 />
@@ -131,7 +131,7 @@ export function TeamRect() {
                 type="button"
                 onClick={previous}
                 aria-label="Previous team member"
-                className="r-button inline-flex h-11 w-11 items-center justify-center border border-on-invert-soft/30 bg-invert/60 text-on-invert backdrop-blur-sm transition-colors hover:bg-invert"
+                className="r-button inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-on-invert-soft/30 bg-invert/60 text-on-invert backdrop-blur-sm transition-colors hover:bg-invert"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
                   <path d="M6 15l6-6 6 6" />
@@ -151,7 +151,7 @@ export function TeamRect() {
                 type="button"
                 onClick={next}
                 aria-label="Next team member"
-                className="r-button inline-flex h-11 w-11 items-center justify-center border border-on-invert-soft/30 bg-invert/60 text-on-invert backdrop-blur-sm transition-colors hover:bg-invert"
+                className="r-button inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-on-invert-soft/30 bg-invert/60 text-on-invert backdrop-blur-sm transition-colors hover:bg-invert"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
                   <path d="M6 9l6 6 6-6" />
@@ -207,7 +207,7 @@ export function TeamRect() {
                     onClick={() => setIndex(i)}
                     aria-label={`Show ${m.name}`}
                     aria-pressed={i === index}
-                    className={`h-2 rounded-full transition-all ${
+                    className={`h-2 cursor-pointer rounded-full transition-all ${
                       i === index ? "w-6 bg-invert" : "w-2 bg-line"
                     }`}
                   />
