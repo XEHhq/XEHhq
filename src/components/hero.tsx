@@ -57,7 +57,7 @@ export function Hero() {
         </h1>
 
         <div
-          className="fade-in mx-auto mt-10 max-w-xl text-center"
+          className="fade-in mt-10 max-w-xl text-left"
           style={{ ["--reveal-delay" as string]: "1600ms" }}
         >
           <p className="leading-relaxed text-muted">
