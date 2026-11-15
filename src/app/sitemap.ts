@@ -1,6 +1,5 @@
-import { org } from "@/config/site";
-
 import type { MetadataRoute } from "next";
+import { org } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = org.siteUrl;
@@ -12,6 +11,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${base}/terms`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${base}/privacy`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${base}/security`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.3,
     },
   ];
 }

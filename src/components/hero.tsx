@@ -1,42 +1,8 @@
 import Link from "next/link";
-import { devdots, hero, team } from "@/config/site";
+import { devdots, hero } from "@/config/site";
+import { TeamRoller } from "@/components/team-roller";
 
-type Member = (typeof team)[number];
-
-/**
- * Inline portrait tile, after the reference hero's woven-image headline.
- * Width is set in em so the tile scales with the headline font and the
- * row composition holds at every breakpoint. Grayscale by default, color
- * on hover, with the person's label beneath from sm up.
- */
-function MemberTile({ member, delay }: { member: Member; delay: number }) {
-  return (
-    <a
-      href={member.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Visit ${member.name}'s profile`}
-      className="fade-in group inline-flex w-[1.6em] shrink-0 flex-col sm:w-[2em]"
-      style={{ ["--reveal-delay" as string]: `${delay}ms` }}
-    >
-      <span className="r-card block aspect-[4/5] overflow-hidden border border-line bg-surface transition-colors group-hover:border-line-strong">
-        <img
-          src={member.image}
-          alt={`${member.name}, ${member.role}`}
-          width={member.width}
-          height={member.height}
-          loading="lazy"
-          className="h-full w-full object-cover object-top grayscale transition-[filter] duration-300 group-hover:grayscale-0"
-        />
-      </span>
-      <span className="font-primary mt-1.5 hidden text-center text-[0.65rem] uppercase tracking-[0.15em] text-muted sm:block">
-        {member.label}
-      </span>
-    </a>
-  );
-}
-
-/** Row of the display headline, words interleaved with portrait tiles. */
+/** Row of the display headline, words interleaved with the roller tile. */
 function HeadlineRow({
   children,
   align = "start",
@@ -59,7 +25,6 @@ function HeadlineRow({
 }
 
 export function Hero() {
-  const [dev, biswajit, abhilasha] = team;
   const highlight = hero.highlight;
   const at = highlight ? hero.sub.indexOf(highlight) : -1;
   const before = at > 0 ? hero.sub.slice(0, at) : at === 0 ? "" : hero.sub;
@@ -81,15 +46,13 @@ export function Hero() {
         <h1 className="display-1 font-primary mt-10 text-ink [overflow-wrap:anywhere]">
           <HeadlineRow delay={1000}>
             <span>Engineering tools</span>
-            <MemberTile member={biswajit} delay={1100} />
           </HeadlineRow>
           <HeadlineRow delay={1120}>
             <span>for a</span>
-            <MemberTile member={abhilasha} delay={1220} />
+            <TeamRoller />
             <span>better</span>
           </HeadlineRow>
           <HeadlineRow delay={1240} align="end">
-            <MemberTile member={dev} delay={1340} />
             <span>computing</span>
           </HeadlineRow>
           <HeadlineRow delay={1360} align="end">

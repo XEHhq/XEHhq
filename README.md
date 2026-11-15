@@ -101,12 +101,17 @@ src/
   app/
     layout.tsx        Root layout, Xanh Mono and Inter fonts, metadata
     page.tsx          Section composition
+    terms/page.tsx    Terms of Use
+    privacy/page.tsx  Privacy
+    security/page.tsx Security
     icon.svg          Favicon, the with-bg symbol tile
     globals.css       Tailwind, theme tokens, radius scale, animations
   components/
     intro.tsx         Black curtain that lifts into the site, once per session
     site-header.tsx   Separated island navbar, mobile sheet under 1024px
-    hero.tsx          Full-height hero, headline rows with inline portrait tiles
+    hero.tsx          Full-height hero, headline rows with the rolling team tile
+    team-roller.tsx   Portrait tile that cycles the team one member at a time
+    legal-doc.tsx     Shared frame for the terms, privacy, and security pages
     link-cards.tsx    Four link cards under the hero
     showreel.tsx      Scroll-linked 16:9 video frame with responsive rendition selection
     what-is.tsx       What-is section with lead examples
