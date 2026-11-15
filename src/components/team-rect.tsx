@@ -1,16 +1,22 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { team } from "@/config/site";
+
+/** How long one member stays on screen before the rectangle rolls on. */
+const ROLL_MS = 4000;
 
 /**
  * The team rectangle. One half of the frame holds the portrait, the
- * other holds the info. Swiping the portrait half upward (or using the
- * arrow button) rolls to the next member; the info follows along.
+ * other holds the info. Portraits auto-advance on a timer; hovering
+ * or focusing the portrait half pauses it. A vertical handle on the
+ * portrait edge scrolls manually, and swiping the portrait upward
+ * rolls to the next member. The info follows along.
  * Order: Abhilasha, Biswajit, Dev.
  */
 export function TeamRect() {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const startY = useRef<number | null>(null);
   const member = team[index];
 
@@ -21,6 +27,17 @@ export function TeamRect() {
   const previous = useCallback(() => {
     setIndex((current) => (current - 1 + team.length) % team.length);
   }, []);
+
+  // Auto-advance. Re-arms on every index change (manual or automatic) so
+  // the timer never fires right after a manual scroll. Hover or focus
+  // pauses it; leaving re-arms a full interval.
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setTimeout(() => {
+      setIndex((current) => (current + 1) % team.length);
+    }, ROLL_MS);
+    return () => window.clearTimeout(id);
+  }, [index, paused]);
 
   const onPointerDown = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
     startY.current = event.clientY;
@@ -52,10 +69,14 @@ export function TeamRect() {
           <div
             className="relative min-h-[20rem] border-b border-line md:min-h-[32rem] md:border-b-0 md:border-r select-none touch-pan-y cursor-grab active:cursor-grabbing"
             role="group"
-            aria-label="Team portraits, swipe up to see the next portrait"
+            aria-label="Team portraits, auto-scrolling, swipe up to see the next portrait"
             tabIndex={0}
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
             onKeyDown={(event) => {
               if (event.key === "ArrowUp" || event.key === "ArrowRight") next();
               if (event.key === "ArrowDown" || event.key === "ArrowLeft") previous();
@@ -79,16 +100,44 @@ export function TeamRect() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-invert/70 via-transparent to-transparent"
             />
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next team member"
-              className="r-button absolute bottom-5 right-5 inline-flex h-12 w-12 items-center justify-center border border-on-invert-soft/30 bg-invert/60 text-on-invert transition-colors hover:bg-invert"
+
+            {/* Vertical scroll handle: previous, position ticks, next */}
+            <div
+              className="absolute right-5 top-1/2 flex -translate-y-1/2 flex-col items-center gap-3"
+              role="group"
+              aria-label="Scroll team portraits"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </button>
+              <button
+                type="button"
+                onClick={previous}
+                aria-label="Previous team member"
+                className="r-button inline-flex h-11 w-11 items-center justify-center border border-on-invert-soft/30 bg-invert/60 text-on-invert backdrop-blur-sm transition-colors hover:bg-invert"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+                  <path d="M6 15l6-6 6 6" />
+                </svg>
+              </button>
+              <div className="flex flex-col items-center gap-1.5" aria-hidden="true">
+                {team.map((m, i) => (
+                  <span
+                    key={m.name}
+                    className={`w-1 rounded-full transition-all duration-500 ${
+                      i === index ? "h-7 bg-on-invert" : "h-2.5 bg-on-invert/30"
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next team member"
+                className="r-button inline-flex h-11 w-11 items-center justify-center border border-on-invert-soft/30 bg-invert/60 text-on-invert backdrop-blur-sm transition-colors hover:bg-invert"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-col justify-between gap-10 p-8 md:p-12">
@@ -115,7 +164,7 @@ export function TeamRect() {
                 className="mt-6 max-w-md leading-relaxed text-muted"
                 key={`body-${member.name}`}
               >
-                Interview-free working, but here is what matters. Swipe the portrait upward to rotate the team.
+                Interview-free working, but here is what matters. Swipe the portrait or use the side handles to rotate the team.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">

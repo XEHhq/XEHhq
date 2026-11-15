@@ -50,10 +50,7 @@ export function Hero() {
             <span>for a better</span>
           </HeadlineRow>
           <HeadlineRow delay={1240} align="end">
-            <span>computing</span>
-          </HeadlineRow>
-          <HeadlineRow delay={1360} align="end">
-            <span>experience.</span>
+            <span>computing experience.</span>
           </HeadlineRow>
         </h1>
 

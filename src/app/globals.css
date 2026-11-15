@@ -97,6 +97,39 @@ body {
   color: var(--on-invert);
 }
 
+/* Slim scrollbars that follow the theme, for Firefox and Chromium.
+   The standard properties are not inherited, so they go on all elements. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 /* Xanh Mono is primary: headings, nav, labels, buttons, commands. */
 .font-primary {
   font-family: var(--font-mono);
