@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { devdots, hero } from "@/config/site";
 
-/** Row of the display headline. */
+/** Row of the display headline. Right-aligned rows stay left-aligned on
+ * the narrowest phones, where a fully right-justified row leaves the
+ * last words stranded against the edge. */
 function HeadlineRow({
   children,
   align = "start",
@@ -14,7 +16,7 @@ function HeadlineRow({
   return (
     <span
       className={`line-rise flex flex-wrap items-center gap-x-[0.35em] gap-y-3 ${
-        align === "end" ? "justify-end" : ""
+        align === "end" ? "justify-end max-[400px]:justify-start" : ""
       }`}
       style={{ ["--reveal-delay" as string]: `${delay}ms` }}
     >

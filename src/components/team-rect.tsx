@@ -93,16 +93,6 @@ export function TeamRect() {
                   i === index ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
               >
-                {/* Small screens: fill the frame behind a contained portrait so no face is cropped. */}
-                <img
-                  src={m.image}
-                  alt=""
-                  aria-hidden="true"
-                  width={m.width}
-                  height={m.height}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full scale-110 object-cover object-top grayscale opacity-70 blur-2xl md:hidden"
-                />
                 <img
                   src={m.image}
                   alt={i === index ? `${m.name}, ${m.role}` : ""}
@@ -110,7 +100,7 @@ export function TeamRect() {
                   width={m.width}
                   height={m.height}
                   loading="lazy"
-                  className={`absolute inset-0 h-full w-full grayscale transition-[filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] object-contain md:object-cover md:object-top ${
+                  className={`absolute inset-0 h-full w-full object-cover object-top grayscale transition-[filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     i === index ? "grayscale-0" : "grayscale"
                   }`}
                 />
