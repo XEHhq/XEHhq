@@ -39,6 +39,7 @@ export const nav = [
   { label: "Focus", href: "/#focus" },
   { label: "Philosophy", href: "/#philosophy" },
   { label: "Open source", href: "/#open-source" },
+  { label: "XEHkit", href: "/xehkit" },
 ];
 
 /**
