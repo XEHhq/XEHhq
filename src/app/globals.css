@@ -158,6 +158,27 @@ body {
   corner-shape: squircle;
 }
 
+.grid-item {
+  display: grid;
+  gap: 1rem;
+}
+
+.info {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.preview-wrapper {
+  border-radius: var(--radius-small);
+  background: var(--raise);
+  overflow: hidden;
+}
+
+.meta {
+  padding-top: 2rem;
+}
+
 .r-small {
   border-radius: var(--radius-small);
   corner-shape: squircle;

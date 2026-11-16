@@ -2,7 +2,9 @@
 
 - Hero layout: the hero section now uses the town.com reference with portrait tiles woven between the headline rows, a centered subheadline with inverted highlight, and a rolling team portrait tile that cycles through the team members.
 - Legal pages: Terms of Use, Privacy, and Security pages added in the app router under `/terms`, `/privacy`, and `/security`.
-- License: the placeholder all-rights-reserved file is replaced by the XEH product license. Products stay free for personal use, changed or not, while they are not showcased publicly; public showcase requires credit to the XEH organization; commercial use requires buying a license as a one-time purchase or a periodic fee.
+- License: XEHkit is free to use in open source projects, personal projects, and portfolios with no contribution requirement. Credit is appreciated but not required. Commercial use, including company websites and revenue-generating products, requires a paid license as a one-time purchase or periodic fee.
+- XEHkit page: the /xehkit component list now renders a live inline preview of each component alongside the component metadata, so users can see the component in action without leaving the page. A separate link opens the full component detail page for documentation and copy prompts.
+- XEHkit repositioned: XEHkit is a Next.js component library, the second product released by XEH after DEVdots, not a small collection.
 - Footer: team portraits and legal links added to the site footer.
 
 ### Added

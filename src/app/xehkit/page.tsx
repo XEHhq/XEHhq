@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { org } from "@/config/site";
 import { getComponents, XEHKIT_REPO, XEHKIT_PIN, CornerArrow, RepoLink } from "./registry";
@@ -6,7 +5,7 @@ import { getComponents, XEHKIT_REPO, XEHKIT_PIN, CornerArrow, RepoLink } from ".
 export const metadata: Metadata = {
   title: `XEHkit | ${org.name}`,
   description:
-    "Standalone React components extracted from the XEH website: navbar, people card, video container, what-we-build section, footer. Pulled in at build time from the XEHkit repository.",
+    "XEHkit is a Next.js component library, the second product released by XEH after DEVdots. It ships production-ready React components for Next.js.",
 };
 
 export default function XehkitPage() {
@@ -20,15 +19,15 @@ export default function XehkitPage() {
           XEHkit
         </p>
         <h1 className="display-2 font-primary mt-3 text-ink">
-          Small components, pulled in at build time.
+          XEHkit is a Next.js component library, the second product after DEVdots.
         </h1>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-          XEHkit is the set of standalone React components this site is built
-          with. Every component lives in its own directory in the XEHkit
-          repository with a description.md that doubles as its documentation.
-          Nothing here is site specific: copy a directory into your project,
-          import xehkit.css once, and it works. Pick a component below to see
-          it live, read its description, and copy a prompt for your AI agent.
+          XEHkit is a Next.js component library, the second product released by XEH
+          after DEVdots. Every component lives in its own directory in the XEHkit
+          repository with a description.md that doubles as its documentation. Nothing
+          here is site specific: copy a directory into your project, import
+          xehkit.css once, and it works. Pick a component below to see it live, read
+          its description, and copy a prompt for your AI agent.
         </p>
 
         <div className="r-card mt-10 border border-line bg-chip p-6">
@@ -43,11 +42,13 @@ export default function XehkitPage() {
             API rate limits. To ship a newer XEHkit here, bump the pin in the
             script and rebuild.
           </p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-            Components ship under the XEH Product License: personal use is
-            free, public showcase requires credit to XEH, commercial use
-            requires a paid license.
-          </p>
+           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+             XEHkit is free to use in open source projects, personal projects,
+             and portfolios. Credit is appreciated but not required. Commercial
+             use, including company websites and any revenue-generating product,
+             requires a paid license. Licenses are available as a one-time
+             purchase or a periodic fee.
+           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <RepoLink label="Repository" href={XEHKIT_REPO} />
             <RepoLink
@@ -62,7 +63,7 @@ export default function XehkitPage() {
         </div>
       </div>
 
-      {/* Component list, click a card to open its page */}
+      {/* Component list, preview inline, open full page for details */}
       <section className="border-t border-line py-16">
         <div className="container-site">
           <p className="font-primary text-xs uppercase tracking-[0.3em] text-muted">
@@ -72,32 +73,32 @@ export default function XehkitPage() {
             Five parts, one kit.
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {components.map((component, index) => (
-              <Link
-                key={component.slug}
-                href={`/xehkit/${component.slug}`}
-                className="r-card group flex flex-col border border-line bg-surface p-6 transition-colors hover:bg-chip"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <p className="font-primary text-xs text-faint">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <span className="r-small border border-line bg-chip px-1.5 py-0.5 font-primary text-[0.6rem] uppercase leading-none tracking-[0.2em] text-muted">
-                    {component.kind}
-                  </span>
+            {components.map((component, index) => {
+              const idx = String(index + 1).padStart(2, "0");
+              return (
+                <div key={component.slug} className="grid-item">
+                  <div className="info">
+                    <p className="font-primary text-xs text-faint">{idx}</p>
+                    <span className="r-small border border-line bg-chip px-1.5 py-0.5 font-primary text-[0.6rem] uppercase leading-none tracking-[0.2em] text-muted">
+                      {component.kind}
+                    </span>
+                  </div>
+                  {component.preview && (
+                    <div className="preview-wrapper r-frame h-[180px] overflow-hidden border-line bg-page">
+                      {component.preview}
+                    </div>
+                  )}
+                  <div className="meta">
+                    <h3 className="display-3 font-primary mt-6 text-ink">{component.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{component.blurb}</p>
+                    <span className="mt-8 inline-flex items-center gap-1.5 font-primary text-xs text-ink">
+                      Open component
+                      <CornerArrow className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
                 </div>
-                <h3 className="display-3 font-primary mt-6 text-ink">
-                  {component.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {component.blurb}
-                </p>
-                <span className="mt-8 inline-flex items-center gap-1.5 font-primary text-xs text-ink">
-                  Open component
-                  <CornerArrow className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

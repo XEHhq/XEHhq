@@ -180,8 +180,12 @@ site were copied.
 
 ## License
 
-Every product released under XEH is free for personal use, including
-changed versions, as long as they are not showcased publicly. Showcasing
-a product publicly requires giving credit to the XEH organization.
-Commercial use requires a paid license, as a one-time purchase or a
-periodic fee. The full terms are in LICENSE.
+XEHkit is free to use in open source projects, personal projects, and
+portfolios. There is no contribution requirement and credit is
+appreciated but not required.
+
+Commercial use, including company websites and any product or service
+intended to generate revenue, requires a paid license. Licenses are
+available as a one-time purchase or a periodic fee, as offered by XEH.
+
+The full terms are in LICENSE.
