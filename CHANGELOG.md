@@ -17,6 +17,7 @@
 - /xehkit components can no longer control the site: the Navbar preview's tools slot now renders a preview-local theme toggle whose state never leaves the preview (it does not touch document.documentElement or localStorage), and the preview passes lockScroll={false} so the mobile sheet never freezes the host page. XEHkit gained the lockScroll prop in v0.3.0, and the site pin moved from v0.2.0 to v0.3.0.
 - XEHkit v0.3.0 released upstream: Navbar gained a lockScroll prop (default true) for embeds and previews; package.json version corrected to 0.3.0 (it had stayed at 0.1.0 through the v0.2.0 release).
 - /xehkit is now a searchable library store: XEH's site nav renders on the page, a sticky store toolbar provides a search bar (filters by name, blurb, and tag; keyboard shortcut / to focus, Escape to clear) and tag filter chips with counts, every card shows clickable tag chips that set the filter, the grid shows a live result count, and an empty state offers a one-click way back to the full kit.
+- /xehkit store toolbar no longer sticks under the site nav. It stays in the page flow and collapses out of the way while scrolling down, then slides back in on the next upward scroll, so the search bar is reachable without shadowing the component grid. It never collapses while the search box has focus, and it stays put near the top of the page.
 
 ### Added
 
