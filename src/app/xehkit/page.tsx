@@ -79,7 +79,6 @@ export default function XehkitPage() {
                 key={component.slug}
                 href={`/xehkit/${component.slug}`}
                 index={String(index + 1).padStart(2, "0")}
-                kind={component.kind}
                 name={component.name}
                 blurb={component.blurb}
                 preview={component.preview}

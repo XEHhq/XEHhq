@@ -17,7 +17,6 @@ import { ScaledPreview } from "@/components/xehkit/scaled-preview";
 export function ComponentCard({
   href,
   index,
-  kind,
   name,
   blurb,
   preview,
@@ -25,7 +24,6 @@ export function ComponentCard({
 }: {
   href: string;
   index: string;
-  kind: string;
   name: string;
   blurb: string;
   preview: ReactNode;
@@ -65,9 +63,6 @@ export function ComponentCard({
     >
       <div className="flex items-center justify-between border-b border-line px-5 py-3">
         <p className="font-primary text-xs text-faint">{index}</p>
-        <span className="r-small border border-line bg-chip px-2 py-1 font-primary text-[0.6rem] uppercase leading-none tracking-[0.2em] text-muted">
-          {kind}
-        </span>
       </div>
 
       <ScaledPreview className="border-b border-line">

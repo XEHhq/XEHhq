@@ -9,6 +9,7 @@
 - /xehkit component cards rebuilt: the grid now renders uniform, structured cards with an index and kind header, the whole card navigates to the component detail page on click, and preview interactions stay inside the preview, so links rendered by the components no longer redirect the browser (including the Navbar preview pointing at the XEH home page).
 - /xehkit previews now scale to fit: each component renders at a virtual 1200px width and scales to the card width, so the complete component is always visible with no internal scrolling and the cards size themselves to their content.
 - /xehkit is now a bento grid: each component gets its own span (Navbar full width, PeopleCard one third, VideoContainer two thirds, WhatWeBuild two thirds, Footer one third) and only the height its container needs, the Navbar canvas dropped from 340px to 110px, so the page reads as a modular mosaic instead of a uniform table.
+- /xehkit cards: removed the Client/Server kind chip. It had no explained purpose, duplicated what description.md and the "use client" directive already say, and cluttered the bento header.
 - XEHkit detail pages: previews there are wrapped the same way, so component links stay inert there too.
 - Footer: team portraits and legal links added to the site footer.
 
