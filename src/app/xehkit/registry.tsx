@@ -3,6 +3,8 @@ import { join } from "node:path";
 import type { ReactNode } from "react";
 import { marked } from "marked";
 import { Navbar } from "@xehkit/components/navbar/Navbar";
+import { MegaNav } from "@xehkit/components/mega-nav/MegaNav";
+import { Hero } from "@xehkit/components/hero/Hero";
 import { PeopleCard } from "@xehkit/components/people-card/PeopleCard";
 import { VideoContainer } from "@xehkit/components/video-container/VideoContainer";
 import { WhatWeBuild } from "@xehkit/components/what-we-build/WhatWeBuild";
@@ -14,9 +16,134 @@ import { PreviewThemeToggle } from "@/components/xehkit/preview-theme-toggle";
 export { CornerArrow };
 
 export const XEHKIT_REPO = "https://gitlab.com/xehhq/XEHkit";
-export const XEHKIT_PIN = "v0.3.0";
+export const XEHKIT_PIN = "v0.4.2";
 
 const VENDOR_ROOT = join(process.cwd(), ".vendor", "xehkit");
+
+/** Demo mega menu content for the MegaNav preview. Our org, our links. */
+const megaMenus = [
+  {
+    label: "Products",
+    featured: { label: "Discover DEVdots", href: "/#devdots" },
+    columns: [
+      {
+        heading: "Build",
+        links: [
+          { label: "DEVdots", href: "/#devdots" },
+          { label: "The XEH website", href: "/" },
+        ],
+      },
+      {
+        heading: "Kit",
+        links: [
+          { label: "XEHkit library", href: "/xehkit" },
+          { label: "XEHkit source", href: "https://gitlab.com/xehhq/XEHkit" },
+          { label: "Releases", href: "https://gitlab.com/xehhq/XEHkit/-/tags" },
+        ],
+      },
+      {
+        heading: "Track",
+        links: [
+          {
+            label: "Issue tracker",
+            href: "https://gitlab.com/xehhq/XEHkit/-/issues",
+          },
+          { label: "DEVdots repo", href: "https://gitlab.com/xehhq/DEVdots" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Company",
+    featured: { label: "About XEH", href: "/#about" },
+    columns: [
+      {
+        heading: "The group",
+        links: [
+          { label: "About", href: "/#about" },
+          { label: "Philosophy", href: "/#philosophy" },
+          { label: "Focus", href: "/#focus" },
+        ],
+      },
+      {
+        heading: "Open source",
+        links: [
+          { label: "Open source work", href: "/#open-source" },
+          {
+            label: "XEH Product License",
+            href: "https://gitlab.com/xehhq/XEHkit/-/blob/dev/LICENSE",
+          },
+        ],
+      },
+      {
+        heading: "Reach us",
+        links: [
+          { label: "contact.xeh@gmail.com", href: "mailto:contact.xeh@gmail.com" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Resources",
+    featured: { label: "Browse the kit", href: "/xehkit" },
+    columns: [
+      {
+        heading: "Library",
+        links: [
+          { label: "Component index", href: "/xehkit" },
+          {
+            label: "Changelog",
+            href: "https://gitlab.com/xehhq/XEHkit/-/blob/dev/CHANGELOG.md",
+          },
+        ],
+      },
+      {
+        heading: "Legal",
+        links: [
+          { label: "Terms of Use", href: "/terms" },
+          { label: "Privacy", href: "/privacy" },
+          { label: "Security", href: "/security" },
+        ],
+      },
+    ],
+  },
+];
+
+/** Product-flavored mock shown in the Hero preview. Our own content. */
+function HeroVisual() {
+  return (
+    <div className="w-80 rounded-3xl border border-white/40 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:w-[26rem]">
+      <div className="flex items-center gap-2">
+        <span className="h-2.5 w-2.5 rounded-full bg-white/50" />
+        <span className="h-2.5 w-2.5 rounded-full bg-white/30" />
+        <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+        <span className="ml-2 font-primary text-xs text-white/70">
+          xehhq / xehkit
+        </span>
+      </div>
+      <p className="mt-8 font-body text-7xl leading-none tracking-tight text-white">
+        v0.4.2
+      </p>
+      <p className="mt-3 text-sm leading-6 text-white/80">
+        Tagged, pushed, and copied straight into your project.
+      </p>
+      <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/20 pt-6">
+        {[
+          ["7", "components"],
+          ["1", "license"],
+          ["0", "dependencies"],
+        ].map(([value, label]) => (
+          <div key={label}>
+            <dd className="font-body text-2xl text-white">{value}</dd>
+            <dt className="mt-1 text-[11px] uppercase tracking-[0.15em] text-white/60">
+              {label}
+            </dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
 /** Same copy the site footer uses for its focus column. */
 const focusLinks = [
@@ -132,6 +259,71 @@ const definitions = [
           tools={<PreviewThemeToggle />}
           lockScroll={false}
           gitlabUrl={org.gitlabUrl}
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "mega-nav",
+    name: "MegaNav",
+    blurb:
+      "Marketing nav with hover and focus mega menus and grouped columns.",
+    tags: ["layout", "navigation", "interactive"],
+    directory: "mega-nav",
+    sourceFile: "components/mega-nav/MegaNav.tsx",
+    span: "md:col-span-2 xl:col-span-3",
+    previewNote:
+      "Live preview. Hover or tab to the top items; Escape closes the panel.",
+    preview: (
+      // Sky artwork underneath so the blurred panel has something to show through.
+      <div
+        className="r-frame overflow-hidden border border-line"
+        style={{
+          background:
+            "radial-gradient(120% 90% at 85% -10%, #8fd0ff 0%, rgba(143,208,255,0) 55%), linear-gradient(180deg, #1f6fb8 0%, #2f8fd4 55%, #57a9e0 100%)",
+        }}
+      >
+        <MegaNav
+          brand={org.name}
+          logo="/xeh-symbol-with-bg.svg"
+          menus={megaMenus}
+          loginHref="/#open-source"
+          signupLabel="Get the kit"
+          signupHref="/xehkit"
+          lockScroll={false}
+        />
+        <div className="px-10 pb-12 pt-14">
+          <p className="font-body max-w-2xl text-5xl leading-[1.05] tracking-tight text-white">
+            Design systems, in the open.
+          </p>
+          <p className="mt-4 max-w-sm text-base leading-6 text-white/85">
+            One bar, three menus, everything one click away.
+          </p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    slug: "hero",
+    name: "Hero",
+    blurb:
+      "Full-height hero with display headline, pill CTAs, and a visual slot.",
+    tags: ["layout", "content"],
+    directory: "hero",
+    sourceFile: "components/hero/Hero.tsx",
+    span: "md:col-span-2 xl:col-span-2",
+    previewNote: "Live preview. Server component, no client JavaScript.",
+    preview: (
+      <div className="r-frame overflow-hidden border border-line">
+        <Hero
+          headline="Small tools, shipped in the open."
+          subheadline="XEHkit is the kit behind every site we publish. Copy a component, drop it in, keep building."
+          primaryCta={{ label: "Get the kit", href: "/xehkit" }}
+          secondaryCta={{
+            label: "Read the source",
+            href: "https://gitlab.com/xehhq/XEHkit",
+          }}
+          visual={<HeroVisual />}
         />
       </div>
     ),

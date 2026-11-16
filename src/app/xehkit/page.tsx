@@ -74,7 +74,7 @@ export default function XehkitPage() {
             Components
           </p>
           <h2 className="display-3 font-primary mt-2 text-ink">
-            Five parts, one kit.
+            Seven parts, one kit.
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
             Search by name, tag, or use case. Every card runs the real
