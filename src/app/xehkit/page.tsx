@@ -73,7 +73,7 @@ export default function XehkitPage() {
           <h2 className="display-3 font-primary mt-2 text-ink">
             Five parts, one kit.
           </h2>
-          <div className="mt-8 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
             {components.map((component, index) => (
               <ComponentCard
                 key={component.slug}
@@ -83,6 +83,7 @@ export default function XehkitPage() {
                 name={component.name}
                 blurb={component.blurb}
                 preview={component.preview}
+                className={component.span}
               />
             ))}
           </div>

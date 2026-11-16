@@ -21,6 +21,7 @@ export function ComponentCard({
   name,
   blurb,
   preview,
+  className = "",
 }: {
   href: string;
   index: string;
@@ -28,6 +29,7 @@ export function ComponentCard({
   name: string;
   blurb: string;
   preview: ReactNode;
+  className?: string;
 }) {
   const router = useRouter();
   const downAt = useRef<{ x: number; y: number } | null>(null);
@@ -59,7 +61,7 @@ export function ComponentCard({
     <article
       onClick={onClick}
       onPointerDown={onPointerDown}
-      className="group r-card relative flex h-full cursor-pointer flex-col overflow-hidden border border-line bg-surface transition-colors hover:border-line-strong"
+      className={`group r-card relative flex h-full cursor-pointer flex-col overflow-hidden border border-line bg-surface transition-colors hover:border-line-strong ${className}`}
     >
       <div className="flex items-center justify-between border-b border-line px-5 py-3">
         <p className="font-primary text-xs text-faint">{index}</p>

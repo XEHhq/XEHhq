@@ -44,6 +44,7 @@ export type XehkitComponent = {
   preview: ReactNode;
   previewNote: string;
   prompts: XehkitPrompt[];
+  span: string;
 };
 
 function readVendor(...parts: string[]): string {
@@ -114,12 +115,13 @@ const definitions = [
     kind: "Client" as const,
     directory: "navbar",
     sourceFile: "components/navbar/Navbar.tsx",
+    span: "md:col-span-2 xl:col-span-3",
     previewNote:
       "Live preview. Open this page under 1024px wide to see the mobile sheet.",
     preview: (
       // Transformed container so the fixed-position navbar stays inside the preview.
       <div
-        className="r-frame relative h-[340px] overflow-hidden border border-line bg-page"
+        className="r-frame relative h-[110px] overflow-hidden border border-line bg-page"
         style={{ transform: "translateZ(0)" }}
       >
         <Navbar
@@ -141,6 +143,7 @@ const definitions = [
     kind: "Client" as const,
     directory: "people-card",
     sourceFile: "components/people-card/PeopleCard.tsx",
+    span: "",
     previewNote: "Live preview. Swipe the portrait or use the arrow keys.",
     preview: (
       <div className="r-frame overflow-hidden border border-line bg-page">
@@ -158,6 +161,7 @@ const definitions = [
     kind: "Client" as const,
     directory: "video-container",
     sourceFile: "components/video-container/VideoContainer.tsx",
+    span: "md:col-span-1 xl:col-span-2",
     previewNote:
       "Live preview. Scroll to see the reveal, or press the corner button to zoom.",
     preview: (
@@ -179,6 +183,7 @@ const definitions = [
     kind: "Server" as const,
     directory: "what-we-build",
     sourceFile: "components/what-we-build/WhatWeBuild.tsx",
+    span: "md:col-span-2 xl:col-span-2",
     previewNote: "Live preview. Server component, no client JavaScript.",
     preview: (
       <div className="r-frame overflow-hidden border border-line bg-page">
@@ -197,6 +202,7 @@ const definitions = [
     kind: "Server" as const,
     directory: "footer",
     sourceFile: "components/footer/Footer.tsx",
+    span: "md:col-span-2 xl:col-span-1",
     previewNote: "Live preview. Server component, year rendered at build time.",
     preview: (
       <div className="r-frame overflow-hidden border border-line bg-page">
