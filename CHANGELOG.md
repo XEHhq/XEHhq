@@ -5,6 +5,9 @@
 - License: XEHkit is free to use in open source projects, personal projects, and portfolios with no contribution requirement. Credit is appreciated but not required. Commercial use, including company websites and revenue-generating products, requires a paid license as a one-time purchase or periodic fee.
 - XEHkit page: the /xehkit component list now renders a live inline preview of each component alongside the component metadata, so users can see the component in action without leaving the page. A separate link opens the full component detail page for documentation and copy prompts.
 - XEHkit repositioned: XEHkit is a Next.js component library, the second product released by XEH after DEVdots, not a small collection.
+- XEHkit pin bumped to v0.2.0, which rewrites the XEHkit README and LICENSE: the README presents XEHkit as a component library and drops the fixed small set language, and the LICENSE now matches the site license (free for open source, personal, and portfolio use; paid license for commercial use).
+- /xehkit component cards rebuilt: the grid now renders uniform, structured cards with an equal-height preview frame that loads the complete component and scrolls internally, the whole card navigates to the component detail page on click, and preview interactions stay inside the preview, so links rendered by the components no longer redirect the browser (including the Navbar preview pointing at the XEH home page).
+- XEHkit detail pages: previews there are wrapped the same way, so component links stay inert there too.
 - Footer: team portraits and legal links added to the site footer.
 
 ### Added

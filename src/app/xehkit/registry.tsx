@@ -9,9 +9,12 @@ import { WhatWeBuild } from "@xehkit/components/what-we-build/WhatWeBuild";
 import { Footer } from "@xehkit/components/footer/Footer";
 import { nav, org, showreel, team, whatIs } from "@/config/site";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CornerArrow } from "@/components/xehkit/corner-arrow";
+
+export { CornerArrow };
 
 export const XEHKIT_REPO = "https://gitlab.com/xehhq/XEHkit";
-export const XEHKIT_PIN = "v0.1.0";
+export const XEHKIT_PIN = "v0.2.0";
 
 const VENDOR_ROOT = join(process.cwd(), ".vendor", "xehkit");
 
@@ -246,23 +249,6 @@ export function getComponents(): XehkitComponent[] {
 
 export function findComponent(slug: string): XehkitComponent | undefined {
   return getComponents().find((component) => component.slug === slug);
-}
-
-export function CornerArrow({ className = "h-3 w-3" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 12 12"
-      fill="none"
-      aria-hidden
-      className={className}
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 10 10 2M4 2h6v6" />
-    </svg>
-  );
 }
 
 export function RepoLink({ href, label }: { href: string; label: string }) {

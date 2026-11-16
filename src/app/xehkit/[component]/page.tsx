@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CopyPrompt } from "@/components/xehkit/copy-prompt";
+import { PreviewFrame } from "@/components/xehkit/preview-frame";
 import {
   XEHKIT_REPO,
   XEHKIT_PIN,
@@ -67,7 +68,7 @@ export default async function ComponentPage({
 
       {/* The element first, the description horizontal below it */}
       <div className="container-site pb-16">
-        {entry.preview}
+        <PreviewFrame>{entry.preview}</PreviewFrame>
         <p className="mt-3 font-primary text-xs text-faint">
           {entry.previewNote}
         </p>

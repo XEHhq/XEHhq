@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { org } from "@/config/site";
-import { getComponents, XEHKIT_REPO, XEHKIT_PIN, CornerArrow, RepoLink } from "./registry";
+import { ComponentCard } from "./component-card";
+import { getComponents, XEHKIT_REPO, XEHKIT_PIN, RepoLink } from "./registry";
 
 export const metadata: Metadata = {
   title: `XEHkit | ${org.name}`,
@@ -72,33 +73,18 @@ export default function XehkitPage() {
           <h2 className="display-3 font-primary mt-2 text-ink">
             Five parts, one kit.
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {components.map((component, index) => {
-              const idx = String(index + 1).padStart(2, "0");
-              return (
-                <div key={component.slug} className="grid-item">
-                  <div className="info">
-                    <p className="font-primary text-xs text-faint">{idx}</p>
-                    <span className="r-small border border-line bg-chip px-1.5 py-0.5 font-primary text-[0.6rem] uppercase leading-none tracking-[0.2em] text-muted">
-                      {component.kind}
-                    </span>
-                  </div>
-                  {component.preview && (
-                    <div className="preview-wrapper r-frame h-[180px] overflow-hidden border-line bg-page">
-                      {component.preview}
-                    </div>
-                  )}
-                  <div className="meta">
-                    <h3 className="display-3 font-primary mt-6 text-ink">{component.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{component.blurb}</p>
-                    <span className="mt-8 inline-flex items-center gap-1.5 font-primary text-xs text-ink">
-                      Open component
-                      <CornerArrow className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="mt-8 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {components.map((component, index) => (
+              <ComponentCard
+                key={component.slug}
+                href={`/xehkit/${component.slug}`}
+                index={String(index + 1).padStart(2, "0")}
+                kind={component.kind}
+                name={component.name}
+                blurb={component.blurb}
+                preview={component.preview}
+              />
+            ))}
           </div>
         </div>
       </section>
