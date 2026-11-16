@@ -6,6 +6,7 @@ import { useRef } from "react";
 import type { MouseEvent, ReactNode } from "react";
 import { CornerArrow } from "@/components/xehkit/corner-arrow";
 import { PreviewFrame } from "@/components/xehkit/preview-frame";
+import { ScaledPreview } from "@/components/xehkit/scaled-preview";
 
 /**
  * One card in the /xehkit component list. The whole card is a click
@@ -67,9 +68,9 @@ export function ComponentCard({
         </span>
       </div>
 
-      <PreviewFrame className="h-[420px] overflow-y-auto border-b border-line">
-        {preview}
-      </PreviewFrame>
+      <ScaledPreview className="border-b border-line">
+        <PreviewFrame>{preview}</PreviewFrame>
+      </ScaledPreview>
 
       <div className="flex flex-1 flex-col p-5">
         <h3 className="display-3 font-primary text-ink">{name}</h3>
