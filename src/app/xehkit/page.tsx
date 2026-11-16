@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { org } from "@/config/site";
-import { ComponentCard } from "./component-card";
+import { SiteHeader } from "@/components/site-header";
+import { LibraryBrowser } from "./library-browser";
 import { getComponents, XEHKIT_REPO, XEHKIT_PIN, RepoLink } from "./registry";
 
 export const metadata: Metadata = {
@@ -13,7 +14,9 @@ export default function XehkitPage() {
   const components = getComponents();
 
   return (
-    <main className="pt-20">
+    <>
+      <SiteHeader />
+      <main className="pt-20">
       {/* Intro and provenance */}
       <div className="container-site pb-16 pt-16">
         <p className="font-primary text-xs uppercase tracking-[0.3em] text-muted">
@@ -64,7 +67,7 @@ export default function XehkitPage() {
         </div>
       </div>
 
-      {/* Component list, preview inline, open full page for details */}
+      {/* Component library: search, tags, and previews */}
       <section className="border-t border-line py-16">
         <div className="container-site">
           <p className="font-primary text-xs uppercase tracking-[0.3em] text-muted">
@@ -73,18 +76,23 @@ export default function XehkitPage() {
           <h2 className="display-3 font-primary mt-2 text-ink">
             Five parts, one kit.
           </h2>
-          <div className="mt-8 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {components.map((component, index) => (
-              <ComponentCard
-                key={component.slug}
-                href={`/xehkit/${component.slug}`}
-                index={String(index + 1).padStart(2, "0")}
-                name={component.name}
-                blurb={component.blurb}
-                preview={component.preview}
-                className={component.span}
-              />
-            ))}
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+            Search by name, tag, or use case. Every card runs the real
+            component inline. Pick one to read its description and copy a
+            prompt for your AI agent.
+          </p>
+          <div className="mt-8">
+            <LibraryBrowser
+              items={components.map((component, index) => ({
+                href: `/xehkit/${component.slug}`,
+                index: String(index + 1).padStart(2, "0"),
+                name: component.name,
+                blurb: component.blurb,
+                tags: component.tags,
+                span: component.span,
+                preview: component.preview,
+              }))}
+            />
           </div>
         </div>
       </section>
@@ -109,5 +117,6 @@ export default function XehkitPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

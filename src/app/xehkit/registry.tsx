@@ -8,13 +8,13 @@ import { VideoContainer } from "@xehkit/components/video-container/VideoContaine
 import { WhatWeBuild } from "@xehkit/components/what-we-build/WhatWeBuild";
 import { Footer } from "@xehkit/components/footer/Footer";
 import { nav, org, showreel, team, whatIs } from "@/config/site";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { CornerArrow } from "@/components/xehkit/corner-arrow";
+import { PreviewThemeToggle } from "@/components/xehkit/preview-theme-toggle";
 
 export { CornerArrow };
 
 export const XEHKIT_REPO = "https://gitlab.com/xehhq/XEHkit";
-export const XEHKIT_PIN = "v0.2.0";
+export const XEHKIT_PIN = "v0.3.0";
 
 const VENDOR_ROOT = join(process.cwd(), ".vendor", "xehkit");
 
@@ -37,6 +37,7 @@ export type XehkitComponent = {
   slug: string;
   name: string;
   blurb: string;
+  tags: string[];
   directory: string;
   sourceFile: string;
   docsHtml: string;
@@ -111,6 +112,7 @@ const definitions = [
     slug: "navbar",
     name: "Navbar",
     blurb: "Floating pill navbar with separated islands.",
+    tags: ["layout", "navigation", "responsive"],
     directory: "navbar",
     sourceFile: "components/navbar/Navbar.tsx",
     span: "md:col-span-2 xl:col-span-3",
@@ -127,7 +129,8 @@ const definitions = [
           brandTag={org.tag}
           logo="/xeh-symbol-with-bg.svg"
           items={nav}
-          tools={<ThemeToggle />}
+          tools={<PreviewThemeToggle />}
+          lockScroll={false}
           gitlabUrl={org.gitlabUrl}
         />
       </div>
@@ -138,6 +141,7 @@ const definitions = [
     name: "PeopleCard",
     blurb:
       "Auto-advancing portraits with swipe, scroll handle, and keyboard control.",
+    tags: ["cards", "media", "interactive"],
     directory: "people-card",
     sourceFile: "components/people-card/PeopleCard.tsx",
     span: "",
@@ -155,6 +159,7 @@ const definitions = [
     slug: "video-container",
     name: "VideoContainer",
     blurb: "Video frame with scroll reveal and a zoom toggle.",
+    tags: ["media", "interactive", "scroll"],
     directory: "video-container",
     sourceFile: "components/video-container/VideoContainer.tsx",
     span: "md:col-span-1 xl:col-span-2",
@@ -176,6 +181,7 @@ const definitions = [
     slug: "what-we-build",
     name: "WhatWeBuild",
     blurb: "Lead paragraph plus a grid of numbered cards.",
+    tags: ["content", "cards"],
     directory: "what-we-build",
     sourceFile: "components/what-we-build/WhatWeBuild.tsx",
     span: "md:col-span-2 xl:col-span-2",
@@ -194,6 +200,7 @@ const definitions = [
     slug: "footer",
     name: "Footer",
     blurb: "Brand block, link columns, tagline, giant wordmark, legal row.",
+    tags: ["layout", "navigation", "brand"],
     directory: "footer",
     sourceFile: "components/footer/Footer.tsx",
     span: "md:col-span-2 xl:col-span-1",

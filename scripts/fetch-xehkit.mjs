@@ -17,7 +17,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 
-const XEHKIT_PIN = "v0.2.0";
+const XEHKIT_PIN = "v0.3.0";
 const REPO = "https://gitlab.com/xehhq/XEHkit.git";
 
 const vendorRoot = join(process.cwd(), ".vendor");

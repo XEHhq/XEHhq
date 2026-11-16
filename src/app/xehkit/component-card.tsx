@@ -20,6 +20,8 @@ export function ComponentCard({
   name,
   blurb,
   preview,
+  tags,
+  onTagSelect,
   className = "",
 }: {
   href: string;
@@ -27,6 +29,8 @@ export function ComponentCard({
   name: string;
   blurb: string;
   preview: ReactNode;
+  tags?: string[];
+  onTagSelect?: (tag: string) => void;
   className?: string;
 }) {
   const router = useRouter();
@@ -72,6 +76,22 @@ export function ComponentCard({
       <div className="flex flex-1 flex-col p-5">
         <h3 className="display-3 font-primary text-ink">{name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">{blurb}</p>
+        {tags && tags.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {tags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => onTagSelect?.(tag)}
+                aria-label={`Filter by tag ${tag}`}
+                title={`Filter by tag ${tag}`}
+                className="r-small border border-line bg-chip px-2 py-0.5 font-primary text-[0.65rem] uppercase tracking-[0.15em] text-muted transition-colors hover:border-line-strong hover:text-ink"
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="mt-auto pt-6">
           <Link
             href={href}
