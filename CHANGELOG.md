@@ -12,6 +12,7 @@
 - /xehkit cards: removed the Client/Server kind chip. It had no explained purpose, duplicated what description.md and the "use client" directive already say, and cluttered the bento header.
 - XEHkit detail pages: previews there are wrapped the same way, so component links stay inert there too.
 - Footer: team portraits and legal links added to the site footer.
+- Home page: the open source closing section (Built in the open, better with contributors) no longer touches the separator line above it; its inner container uses the same symmetric vertical padding as every other section.
 
 ### Added
 

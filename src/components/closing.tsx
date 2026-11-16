@@ -92,7 +92,7 @@ export function Philosophy() {
 export function OpenSource() {
   return (
     <section id="open-source" className="scroll-mt-24 border-t border-line">
-      <div className="container-site pb-20">
+      <div className="container-site py-20">
         <div className="r-frame bg-invert px-8 py-16 text-center sm:px-16">
           <p className="font-primary text-xs uppercase tracking-[0.3em] text-on-invert-soft">
             Open source
