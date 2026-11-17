@@ -78,7 +78,7 @@ Components ship as source, not as a package you install blindly: copy a
 directory into your project and import `xehkit.css` once for the tokens.
 
 Repo: https://gitlab.com/xehhq/XEHkit (public, default branch `dev`, XEH
-Product License). Latest tag: `v0.3.0`.
+Product License). Latest tag: `v0.4.2`.
 
 ### The organization website
 
@@ -178,6 +178,9 @@ XEHkit releases are tags on the XEHkit repo:
 | `v0.1.0` | The five components extracted from the website. |
 | `v0.2.0` | README repositioned as the second product after DEVdots; LICENSE aligned to the XEH Product License. |
 | `v0.3.0` | Navbar gained `lockScroll` so embeds and previews never freeze the host page; `package.json` version corrected. |
+| `v0.4.0` | MegaNav (marketing nav with hover and focus mega menus) and Hero (full-height marketing hero with a display headline, pill CTAs, and a visual slot) added; `.font-body` helper class in `xehkit.css`. |
+| `v0.4.1` | MegaNav Escape handler returns focus to the trigger that opened the panel, closing without a nested state update. |
+| `v0.4.2` | Hero copy row starts under the headline instead of bottom-aligning against a tall visual; MegaNav brand and triggers form the left cluster with the login and sign up pills pinned right. |
 
 The website pins XEHkit by tag in `scripts/fetch-xehkit.mjs` and
 `src/app/xehkit/registry.tsx`. Shipping a newer XEHkit is a pin bump.
