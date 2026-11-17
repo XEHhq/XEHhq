@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { devdots, hero } from "@/config/site";
+import { HeroModel } from "@/components/hero-model";
 
 /** Row of the display headline. Right-aligned rows stay left-aligned below
  * the 1040px band, where a fully right-justified row strands the last
@@ -32,8 +33,9 @@ export function Hero() {
   const after = at > 0 ? hero.sub.slice(at + (highlight?.length ?? 0)) : "";
 
   return (
-    <section className="flex min-h-[calc(100svh-6rem)] flex-col justify-center">
-      <div className="container-site py-24">
+    <section className="relative flex min-h-[calc(100svh-6rem)] flex-col justify-center overflow-hidden">
+      <HeroModel />
+      <div className="container-site relative z-10 py-24">
         <Link
           href="/#devdots"
           className="r-pill fade-in group inline-flex items-center gap-2 border border-line py-1.5 pl-2 pr-4 text-xs text-soft transition-colors hover:border-line-strong"
