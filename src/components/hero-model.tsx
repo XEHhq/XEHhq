@@ -5,12 +5,21 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
+/** Slowest continuous spin speed, in radians per second. */
+const SPIN_SPEED = 0.08;
+/** Maximum cursor-follow tilt, in radians. */
+const POINTER_TURN = 0.15;
+/** Maximum cursor-follow shift, in world units. */
+const POINTER_SHIFT = 0.08;
+
 /**
  * The XEH mark from public/models/XEH.gltf, rendered behind the hero copy.
  * The canvas is decorative: no pointer events, aria-hidden, and rendered
- * from a client-only effect so the server HTML stays plain markup.
+ * from a client-only effect so the server HTML stays plain markup. If
+ * WebGL or the model fails to load, the hero renders as before.
  *
- * Idle motion: a very gentle, slow spin and vertical sway.
+ * The plate spins slowly on its own and tilts a little toward the cursor.
+ * prefers-reduced-motion gets a static frame.
  */
 export function HeroModel() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -50,6 +59,11 @@ export function HeroModel() {
     const base = { x: 0, y: 0 };
     let modelSize = 1;
 
+    // Cursor position normalized to -1..1 across the hero section.
+    const pointer = { x: 0, y: 0 };
+    // Eased pose, driven toward the cursor each frame.
+    const pose = { x: 0, y: 0, shiftX: 0, shiftY: 0 };
+
     function resize() {
       const width = section.clientWidth;
       const height = Math.max(section.clientHeight, 1);
@@ -73,10 +87,6 @@ export function HeroModel() {
       base.y = portrait ? 0.1 : 0.15;
       group.position.x = base.x;
       group.position.y = base.y;
-
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        renderer.render(scene, camera);
-      }
     }
 
     const loader = new GLTFLoader();
@@ -94,10 +104,10 @@ export function HeroModel() {
           const mesh = obj as THREE.Mesh;
           if (!mesh.isMesh) return;
           const material = new THREE.MeshPhysicalMaterial({
-            color: new THREE.Color(0xe6e8e9), // Silver
-            metalness: 0.9,
-            roughness: 0.15,
-            envMapIntensity: 1.5,
+            color: new THREE.Color(0xe6e8e9),
+            metalness: 1,
+            roughness: 0.08,
+            envMapIntensity: 2.2,
             clearcoat: 0.8,
             clearcoatRoughness: 0.1,
             side: THREE.DoubleSide,
@@ -116,36 +126,66 @@ export function HeroModel() {
       },
     );
 
+    function onPointerMove(event: PointerEvent) {
+      const rect = section.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+      const inside = Math.abs(x) <= 1 && Math.abs(y) <= 1;
+      pointer.x = inside ? x : 0;
+      pointer.y = inside ? -y : 0;
+    }
+
+    function onPointerLeave() {
+      pointer.x = 0;
+      pointer.y = 0;
+    }
+
     const clock = new THREE.Clock();
+    let raf = 0;
 
     function tick() {
+      raf = requestAnimationFrame(tick);
       const t = clock.getElapsedTime();
 
-      // Very gentle idle spin and sway.
-      const idleY = Math.sin(t * 0.18) * 0.45;
-      const idleX = Math.cos(t * 0.12) * 0.08;
-      const bob = Math.sin(t * 0.35) * 0.05;
+      // Slow continuous spin with a gentle sway and bob.
+      const spin = t * SPIN_SPEED;
+      const sway = Math.sin(t * 0.3) * 0.06;
+      const bob = Math.sin(t * 0.5) * 0.04;
 
-      group.rotation.y = idleY;
-      group.rotation.x = idleX;
-      group.position.y = base.y + bob;
+      // Cursor follow, eased in.
+      const ease = 0.04;
+      pose.y += (pointer.x * POINTER_TURN - pose.y) * ease;
+      pose.x += (pointer.y * POINTER_TURN - pose.x) * ease;
+      pose.shiftX += (pointer.x * POINTER_SHIFT - pose.shiftX) * ease;
+      pose.shiftY += (pointer.y * POINTER_SHIFT - pose.shiftY) * ease;
+
+      group.rotation.y = spin + pose.y;
+      // A constant slight tilt so the face catches different parts of the
+      // environment as it turns, which is where the metal reads as shiny.
+      group.rotation.x = -0.3 + sway + pose.x;
+      group.position.x = base.x + pose.shiftX;
+      group.position.y = base.y + bob + pose.shiftY;
 
       renderer.render(scene, camera);
     }
 
     const observer = new ResizeObserver(resize);
     observer.observe(section);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onPointerLeave);
 
     resize();
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       tick();
+    } else {
+      renderer.render(scene, camera);
     }
 
     return () => {
-      cancelAnimationFrame(0);
+      cancelAnimationFrame(raf);
       observer.disconnect();
-      window.removeEventListener("pointermove", () => {});
-      document.documentElement.removeEventListener("mouseleave", () => {});
+      window.removeEventListener("pointermove", onPointerMove);
+      document.documentElement.removeEventListener("mouseleave", onPointerLeave);
       scene.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
         if (mesh.isMesh) mesh.geometry.dispose();
