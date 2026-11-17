@@ -74,12 +74,6 @@ export function SiteFooter() {
           Built with purpose. Engineered with precision. Open to possibility.
         </p>
 
-        <div className="overflow-hidden" aria-hidden>
-          <p className="display-1 font-primary mt-6 whitespace-nowrap text-ink">
-            {org.name}
-          </p>
-        </div>
-
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line py-8">
           <p className="text-sm text-muted">
             &copy; {year} {org.name}. All rights reserved.
@@ -104,6 +98,17 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
+      </div>
+
+      {/* Viewport-spanning wordmark, half below the page edge; the wrapper
+          holds exactly half the glyph height, so the rest clips away. */}
+      <div aria-hidden className="pointer-events-none select-none overflow-hidden leading-none" style={{ height: "28vw" }}>
+        <p
+          className="font-primary whitespace-nowrap text-center text-ink"
+          style={{ fontSize: "56vw" }}
+        >
+          {org.name}
+        </p>
       </div>
     </footer>
   );
