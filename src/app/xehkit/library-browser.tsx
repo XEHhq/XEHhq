@@ -18,16 +18,12 @@ export type LibraryItem = {
  * The storefront for XEHkit. Search filters by name, blurb, and tags;
  * the tag chips narrow the grid further, together with the search text.
  * Press / to jump to the search box, Escape to clear it. The toolbar
- * tucks itself away while scrolling down and slides back in on the next
- * upward scroll, and it stays put while the search box has focus.
+ * stays in the page flow and is always visible.
  */
 export function LibraryBrowser({ items }: { items: LibraryItem[] }) {
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState<string | null>(null);
-  const [barVisible, setBarVisible] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
-  const lastScrollY = useRef(0);
 
   const tagCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -68,41 +64,6 @@ export function LibraryBrowser({ items }: { items: LibraryItem[] }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // The toolbar hides while the page scrolls down and returns on the next
-  // upward scroll, so the search bar is one flick away without shadowing
-  // the component grid. It stays visible while it holds keyboard focus,
-  // and it never hides while the page is near the top.
-  useEffect(() => {
-    let frame = 0;
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const bar = barRef.current;
-        if (
-          bar &&
-          document.activeElement &&
-          bar.contains(document.activeElement)
-        ) {
-          lastScrollY.current = window.scrollY;
-          return;
-        }
-        const y = window.scrollY;
-        const delta = y - lastScrollY.current;
-        lastScrollY.current = y;
-        if (y < 120) {
-          setBarVisible(true);
-          return;
-        }
-        if (Math.abs(delta) < 4) return;
-        setBarVisible(delta < 0);
-      });
-    };
-    lastScrollY.current = window.scrollY;
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const isFiltering = query.trim() !== "" || activeTag !== null;
   const clearFilters = () => {
     setQuery("");
@@ -115,16 +76,9 @@ export function LibraryBrowser({ items }: { items: LibraryItem[] }) {
 
   return (
     <div>
-      {/* Store toolbar: slides away on down scroll, returns on up scroll. */}
-      <div
-        ref={barRef}
-        inert={!barVisible}
-        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out motion-reduce:transition-none ${
-          barVisible ? "max-h-[480px] opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="-mx-1 px-1 pb-2">
-          <div className="r-card border border-line bg-surface/95 shadow-sm backdrop-blur">
+      {/* Store toolbar: always visible, in the page flow. */}
+      <div className="pb-2">
+        <div className="r-card border border-line bg-surface/95 shadow-sm backdrop-blur">
           <div className="flex items-center gap-3 px-4 pt-3">
             <label
               htmlFor="xehkit-search"
@@ -219,7 +173,6 @@ export function LibraryBrowser({ items }: { items: LibraryItem[] }) {
               </button>
             )}
           </div>
-        </div>
         </div>
       </div>
 

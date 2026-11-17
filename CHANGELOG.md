@@ -1,5 +1,6 @@
 ## Unreleased
 
+- /xehkit store toolbar: the search bar no longer hides on scroll. The toolbar stays in the page flow, fully visible at all times, with the search box, tag chips, live result count, and / shortcut unchanged.
 - Hero and MegaNav components added to XEHkit (v0.4.0, v0.4.1, v0.4.2): a full-height marketing hero with display headline, supporting line, pill CTAs, a visual slot and an original atmospheric gradient, and a marketing nav whose top-level links open blurred, rounded mega menus with a featured row and grouped columns. The menus open on hover and on focus, Escape closes and returns focus, and the nav collapses to a full-screen sheet below 1024px. The /xehkit store lists both, with the page copy updated to seven parts, and the site pin moved to v0.4.2. Reference structure was taken from the current revolut.com homepage (read from the public Wayback Machine snapshot of 2026-11-15 after the live site refused all traffic); text, imagery, branding, and data are original to XEH.
 - Hero layout: the hero section now uses the town.com reference with portrait tiles woven between the headline rows, a centered subheadline with inverted highlight, and a rolling team portrait tile that cycles through the team members.
 - Legal pages: Terms of Use, Privacy, and Security pages added in the app router under `/terms`, `/privacy`, and `/security`.
