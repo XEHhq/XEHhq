@@ -28,6 +28,7 @@
   --color-on-invert-raise: var(--on-invert-raise);
   --color-invert-line: var(--invert-line);
   --color-invert-hover: var(--invert-hover);
+  --color-wordmark: var(--wordmark);
 }
 
 :root {
@@ -60,6 +61,9 @@
   --on-invert-raise: #e5e5e5;
   --invert-line: #404040;
   --invert-hover: #404040;
+  /* Footer wordmark: one step darker than the page so the giant logo
+     reads as a watermark, not as text. */
+  --wordmark: #ececec;
   color-scheme: light;
 }
 
@@ -82,6 +86,10 @@
   --on-invert-raise: #262626;
   --invert-line: #cfcfcf;
   --invert-hover: #c9c9c9;
+  /* Footer wordmark: one subtle step off the page, same watermark feel.
+     In dark mode a step darker than #0b0b0b would not read, so the
+     equivalent is a whisper lighter. */
+  --wordmark: #161616;
   color-scheme: dark;
 }
 

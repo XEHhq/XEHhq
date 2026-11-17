@@ -104,7 +104,7 @@ export function SiteFooter() {
           holds exactly half the glyph height, so the rest clips away. */}
       <div aria-hidden className="pointer-events-none select-none overflow-hidden leading-none" style={{ height: "28vw" }}>
         <p
-          className="font-primary whitespace-nowrap text-center text-ink"
+          className="font-primary whitespace-nowrap text-center text-wordmark"
           style={{ fontSize: "56vw" }}
         >
           {org.name}
