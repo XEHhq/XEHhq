@@ -81,9 +81,9 @@ export function HeroModel() {
         group.scale.setScalar(fit);
       }
 
-      // Center the plate behind the copy.
+      // Sit the mark right of center on wide screens, right-of-middle otherwise.
       const portrait = width / height < 0.8;
-      base.x = 0;
+      base.x = portrait ? 0.45 : 1.15;
       base.y = portrait ? 0.1 : 0.15;
       group.position.x = base.x;
       group.position.y = base.y;

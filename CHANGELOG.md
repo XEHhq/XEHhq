@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Home hero: silver shiny metal finish with envMap reflections and clearcoat, centered behind the hero copy. The plate rotates slowly on its own, bobs gently, and tilts a little toward the cursor (eased, bounded turns); prefers-reduced-motion gets a static frame.
+- Home hero: silver shiny metal finish with envMap reflections and clearcoat, on the right side of the hero behind the headline's right edge. The plate rotates slowly on its own, bobs gently, and tilts a little toward the cursor (eased, bounded turns); prefers-reduced-motion gets a static frame.
 
 - /xehkit store toolbar: the search bar no longer hides on scroll. The toolbar stays in the page flow, fully visible at all times, with the search box, tag chips, live result count, and / shortcut unchanged.
 - Hero and MegaNav components added to XEHkit (v0.4.0, v0.4.1, v0.4.2): a full-height marketing hero with display headline, supporting line, pill CTAs, a visual slot and an original atmospheric gradient, and a marketing nav whose top-level links open blurred, rounded mega menus with a featured row and grouped columns. The menus open on hover and on focus, Escape closes and returns focus, and the nav collapses to a full-screen sheet below 1024px. The /xehkit store lists both, with the page copy updated to seven parts, and the site pin moved to v0.4.2. Reference structure was taken from the current revolut.com homepage (read from the public Wayback Machine snapshot of 2026-11-15 after the live site refused all traffic); text, imagery, branding, and data are original to XEH.
