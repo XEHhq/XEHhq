@@ -1,36 +1,51 @@
-import { Intro } from "@/components/intro";
-import { SiteHeader } from "@/components/site-header";
-import { Hero } from "@/components/hero";
-import { TeamRect } from "@/components/team-rect";
-import { Showreel } from "@/components/showreel";
-import { WhatIs } from "@/components/what-is";
-import { GetStarted } from "@/components/get-started";
-import { Stats } from "@/components/stats";
-import { StartHere } from "@/components/start-here";
-import { Stack } from "@/components/sections";
-import { FocusAreas } from "@/components/focus-areas";
-import { Philosophy, OpenSource } from "@/components/closing";
-import { SiteFooter } from "@/components/site-footer";
+import { Metadata } from "next";
+import { org } from "@/config/site";
+import { Layout } from "@/app/layout";
 
-export default function Home() {
-  return (
-    <>
-      <Intro />
-      <SiteHeader />
-      <main className="pt-20">
-        <Hero />
-        <TeamRect />
-        <Showreel />
-        <WhatIs />
-        <GetStarted />
-        <Stats />
-        <StartHere />
-        <FocusAreas />
-        <Philosophy />
-        <Stack />
-        <OpenSource />
-      </main>
-      <SiteFooter />
-    </>
-  );
-}
+export const metadata: Metadata = {
+  title: `${org.name} | Engineering beyond the ordinary`,
+  description: org.description,
+  applicationName: org.name,
+  alternates: {
+    canonical: org.siteUrl || "/",
+  },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    title: `${org.name} | Engineering beyond the ordinary`,
+    description: org.description,
+    type: "website",
+    url: "/",
+    siteName: org.name,
+    locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "The XEH symbol in white on a near-black background",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${org.name} | Engineering beyond the ordinary`,
+    description: org.description,
+    images: ["/og-image.png"],
+  },
+  // Organization structured data for knowledge panel eligibility
+  organization: {
+    "@type": "Organization",
+    "name": org.name,
+    "url": org.siteUrl,
+    "logo": "https://xehhq.vercel.app/xeh-symbol-with-bg.svg",
+    "sameAs": [
+      "https://gitlab.com/xehhq",
+      "https://github.com/xehhq/xehhq",
+    ],
+  },
+};
+
+export default Layout;

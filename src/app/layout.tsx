@@ -36,7 +36,11 @@ export const metadata: Metadata = {
   description: org.description,
   applicationName: org.name,
   alternates: {
-    canonical: "/",
+    canonical: org.siteUrl || "/",
+  },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/apple-icon.png",
   },
   openGraph: {
     title: `${org.name} | Engineering beyond the ordinary`,
