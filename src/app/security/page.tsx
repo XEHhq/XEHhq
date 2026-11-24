@@ -34,6 +34,9 @@ export const metadata: Metadata = {
 export default function Security() {
   return (
     <>
+      <head>
+        <meta name="google-site-verification" content="wG_m5x6xaFstlqTXGcsjTUHPq54QQ4YWgvYpSyhzq0E" />
+      </head>
       <LegalDoc
         eyebrow="XEH Product License · Security"
         title="Security"
