@@ -30,7 +30,7 @@ export const org = {
    * Production base URL, without a trailing slash. Used for the sitemap,
    * robots.txt, canonical URL, and social metadata.
    */
-  siteUrl: "https://xehhq.vercel.app",
+  siteUrl: "https://xeh.devs.surf",
 };
 
 export const nav = [

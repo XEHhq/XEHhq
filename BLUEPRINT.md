@@ -212,7 +212,7 @@ source code, binaries, artwork, and site assets.
 
 - Want to use or contribute to XEHkit? https://gitlab.com/xehhq/XEHkit
 - Want DEVdots on your machine? https://gitlab.com/xehhq/DEVdots
-- Want to see the live XEH site? https://xehhq.vercel.app
+- Want to see the live XEH site? https://xeh.devs.surf
 - Want to read the XEHkit components running live?
-  https://xehhq.vercel.app/xehkit
+  https://xeh.devs.surf/xehkit
 - Want to talk to the org? contact.xeh@gmail.com
