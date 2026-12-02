@@ -1,0 +1,22 @@
+# Workspace rules
+
+## Code style
+- Components that use React Hooks (`useEffect`, `useRef`, etc.) must carry
+  the `"use client"` directive at the top (src/components/hero-model.tsx).
+
+## Commit conventions
+- Conventional Commits subjects (feat, fix, ci, docs, chore), imperative
+  mood, 72 characters or fewer, no trailing period.
+- Every commit body includes Why, Changes, Decisions, Gotchas, Verified,
+  Status, Next, and Refs sections per context-rich-commits.
+
+## Branch and push
+- Work happens on `dev`; `prod` is the release branch and is only pushed
+  to when explicitly authorized.
+- Push every change to both GitLab (origin, https://gitlab.com/xehhq/xehhq.git)
+  and GitHub (https://github.com/XEHhq/xehhq.git) so both remotes stay in sync.
+
+## Build
+- `npm run build` runs `prebuild` -> `node scripts/fetch-xehkit.mjs` to
+  shallow-clone XEHkit at the pinned tag into `.vendor/xehkit` (gitignored).
+- CI must fetch vendored XEHkit sources before typechecking/build.
