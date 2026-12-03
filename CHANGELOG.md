@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Home hero: the Three.js 3D XEH mark is replaced with an ASCII linocut animation. The logo was exported as a still, converted to ASCII art through the asciipro MCP server (dither / Linocut print preset, dense ramp), and cycled through three contrast frames so the plate keeps turning without WebGL. It is decorative, aria-hidden, inherits the theme ink color, and shows a static frame under prefers-reduced-motion.
+- Home hero: the Three.js 3D XEH mark is replaced with an ASCII linocut animation. The logo was rendered as a rotating 3D sequence and exported as 240 PNG frames (public/logo_3d_metal_frames_png.zip), each converted to ASCII art through the asciipro MCP server (dither / Linocut print preset, dense ramp). The frames cycle so the plate keeps turning without WebGL. It is decorative, aria-hidden, inherits the theme ink color, shows a static frame under prefers-reduced-motion, and pauses via IntersectionObserver when out of view to reduce load.
 
 - Footer: the page now ends with a viewport-spanning XEH wordmark in Xanh Mono. The footer's overflow clips the lower half below the page edge, so the logo reads as a giant half-visible mark at the bottom of the screen. The mark is tinted one step off the page background, so it reads as a watermark rather than body text.
 

@@ -6,3 +6,5 @@ build/
 next-env.d.ts
 .DS_Store
 .vendor/
+.vercel
+.env*
