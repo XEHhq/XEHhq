@@ -20,3 +20,10 @@
 - `npm run build` runs `prebuild` -> `node scripts/fetch-xehkit.mjs` to
   shallow-clone XEHkit at the pinned tag into `.vendor/xehkit` (gitignored).
 - CI must fetch vendored XEHkit sources before typechecking/build.
+- Every push to `dev` runs GitHub Actions CI (typecheck + build). A broken
+  dev deployment must be fixed before anything is merged or promoted.
+
+## CI / CD
+- CI runs on every push to `dev` and on PRs against `dev` (`.github/workflows/ci.yml`).
+- Do not merge or promote while CI is red; fix the root cause and re-push
+  the repaired commit.
