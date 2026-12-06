@@ -39,9 +39,20 @@ export const metadata: Metadata = {
     canonical: org.siteUrl || "/",
   },
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+    ],
     apple: "/apple-icon.png",
+    other: [
+      { rel: "icon", url: "/favicon.ico", sizes: "any" },
+      { rel: "manifest", url: "/manifest.json" },
+    ],
   },
+  manifest: "/manifest.json",
   openGraph: {
     title: `${org.name} | Engineering beyond the ordinary`,
     description: org.description,
