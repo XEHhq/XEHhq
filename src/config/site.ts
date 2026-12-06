@@ -23,9 +23,11 @@ export const org = {
   /**
    * Public links. Leave a value as an empty string to hide the link.
    */
-  githubUrl: "",
+  githubUrl: "https://github.com/XEHhq",
   gitlabUrl: "https://gitlab.com/xehhq",
   contactEmail: "contact.xeh@gmail.com",
+  bugEmail: "contact.xeh+bugs@gmail.com",
+  partnershipEmail: "contact.xeh+partnerships@gmail.com",
   /**
    * Production base URL, without a trailing slash. Used for the sitemap,
    * robots.txt, canonical URL, and social metadata.

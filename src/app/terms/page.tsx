@@ -98,7 +98,7 @@ export default function TermsOfUse() {
         <LegalSection title="6. Contact">
           <p>
             Licensing questions and commercial license purchases:
-            {org.contactEmail || org.siteUrl}.
+            {org.partnershipEmail || org.contactEmail || org.siteUrl}.
           </p>
         </LegalSection>
       </LegalDoc>

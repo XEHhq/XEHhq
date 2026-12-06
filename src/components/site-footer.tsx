@@ -88,6 +88,16 @@ export function SiteFooter() {
                 {item.label}
               </Link>
             ))}
+            {org.githubUrl && (
+              <a
+                href={org.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-muted transition-colors hover:text-ink"
+              >
+                GitHub
+              </a>
+            )}
             <a
               href={org.gitlabUrl}
               target="_blank"

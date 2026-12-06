@@ -136,9 +136,20 @@ export function SiteHeader() {
           })}
         </div>
 
-        {/* Tools island: GitLab links out, theme toggle, hamburger below 1024px */}
+        {/* Tools island: GitHub, GitLab links out, theme toggle, hamburger below 1024px */}
         <div className={`${island} shrink-0 gap-1 px-2`}>
           <ThemeToggle />
+          {org.githubUrl && (
+            <a
+              href={org.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="r-pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-soft transition-colors hover:text-ink"
+            >
+              <span className="font-primary">GitHub</span>
+              <CornerArrow />
+            </a>
+          )}
           <a
             href={org.gitlabUrl}
             target="_blank"
@@ -204,6 +215,17 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+            {org.githubUrl && (
+              <a
+                href={org.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 border-b border-line py-4 font-primary text-lg text-muted"
+              >
+                GitHub
+                <CornerArrow className="h-4 w-4" />
+              </a>
+            )}
             <a
               href={org.gitlabUrl}
               target="_blank"

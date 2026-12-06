@@ -55,7 +55,7 @@ export default function Security() {
           <p>
             If you believe you have discovered a security vulnerability in any
             XEH product, please report it promptly. Reports should be sent to
-            {org.contactEmail || "the XEH GitLab organization"} with a
+            {org.bugEmail || org.contactEmail || "the XEH GitLab organization"} with a
             description of the issue, the affected product version, and steps to
             reproduce.
           </p>
@@ -90,7 +90,7 @@ export default function Security() {
 
         <LegalSection title="4. Contact">
           <p>
-            Security reports: {org.contactEmail || "the XEH GitLab organization"}.
+            Security reports: {org.bugEmail || org.contactEmail || "the XEH GitLab organization"}.
           </p>
         </LegalSection>
       </LegalDoc>
