@@ -15,6 +15,13 @@
   to when explicitly authorized.
 - Push every change to both GitLab (origin, https://gitlab.com/xehhq/xehhq.git)
   and GitHub (https://github.com/XEHhq/xehhq.git) so both remotes stay in sync.
+- GitHub remote: `github` (https://github.com/XEHhq/xehhq.git) as user `bitzzzdev` (bitzzzdev@gmail.com)
+- GitLab remote: `origin` (https://gitlab.com/xehhq/xehhq.git) as user `bitzzdev` (bitzzdev@gmail.com)
+
+## Project links
+- XEH GitHub: https://github.com/XEHhq
+- Bug reports: contact.xeh+bugs@gmail.com
+- Partnerships: contact.xeh+partnerships@gmail.com
 
 ## Build
 - `npm run build` runs `prebuild` -> `node scripts/fetch-xehkit.mjs` to
